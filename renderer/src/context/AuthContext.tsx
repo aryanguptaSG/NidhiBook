@@ -36,15 +36,17 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
             setUser(u);
             if (u) {
                 try {
+                    console.log("Attempting to fetch business data for UID:", u.uid);
                     const docRef = doc(db, 'businesses', u.uid);
                     const docSnap = await getDoc(docRef);
                     if (docSnap.exists()) {
+                        console.log("Business data found:", docSnap.data());
                         setBusinessData(docSnap.data());
                     } else {
-                        console.warn("No business subscription mapping found for user.");
+                        console.warn("No business subscription mapping found for user:", u.uid);
                     }
                 } catch (e) {
-                    console.error("Failed to load business metadata", e);
+                    console.error("Failed to load business metadata:", e);
                 }
             } else {
                 setBusinessData(null);
@@ -55,12 +57,16 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
     }, []);
 
     const login = async (email: string, pass: string) => {
+        console.log("Firebase API Key (masked):", import.meta.env.VITE_FIREBASE_API_KEY?.substring(0, 8) + "...");
         if (import.meta.env.VITE_FIREBASE_API_KEY?.includes("MOCK_KEY")) {
+            console.log("Logging in with MOCK keys...");
             setUser({ uid: 'mock-user', email } as User);
             setBusinessData({ subscriptionStatus: "active" });
             return;
         }
+        console.log("Attempting Firebase login for:", email);
         await signInWithEmailAndPassword(auth, email, pass);
+        console.log("Firebase login successful!");
     };
 
     const logout = async () => {

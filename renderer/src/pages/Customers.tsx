@@ -1,15 +1,37 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import { Plus, Search, User as UserIcon } from 'lucide-react';
+import { useAuth } from '../context/AuthContext';
 import { motion } from 'framer-motion';
 
 export function Customers() {
     const [searchTerm, setSearchTerm] = useState('');
 
-    // Mock data for UI demonstration
-    const customers = [
-        { id: '1', name: 'Ramesh Singh', phone: '9876543210', balance: 50000 },
-        { id: '2', name: 'XYZ Enterprises', phone: '9123456780', balance: 45000 },
-    ];
+    const { user } = useAuth();
+    const [customers, setCustomers] = useState<any[]>([]);
+
+    useEffect(() => {
+        const fetchCustomers = async () => {
+            if (!user) return;
+            try {
+                const token = await user.getIdToken();
+                const res = await fetch('http://localhost:4578/api/customers', {
+                    headers: { Authorization: `Bearer ${token}` }
+                });
+                if (res.ok) {
+                    const json = await res.json();
+                    setCustomers(json);
+                }
+            } catch (err) {
+                console.error("Customers fetch error", err);
+            }
+        };
+        fetchCustomers();
+    }, [user]);
+
+    const filtered = customers.filter(c =>
+        c.name?.toLowerCase().includes(searchTerm.toLowerCase()) ||
+        c.phone?.includes(searchTerm)
+    );
 
     return (
         <div className="p-8 h-full flex flex-col animate-fade-in">
@@ -39,7 +61,7 @@ export function Customers() {
 
                 <div className="overflow-auto flex-1 p-4">
                     <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-4">
-                        {customers.map((c) => (
+                        {filtered.map((c) => (
                             <motion.div
                                 whileHover={{ scale: 1.02 }}
                                 key={c.id}

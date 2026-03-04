@@ -80,10 +80,19 @@ export function getDashboardSummary(req: Request, res: Response) {
             name: decryptField(d.name)
         }));
 
+        const monthlyRevenue = db.prepare(`
+      SELECT strftime('%Y-%m', date) as month, SUM(total_amount) as total
+      FROM transactions
+      GROUP BY month
+      ORDER BY month DESC
+      LIMIT 12
+    `).all();
+
         res.json({
             totalSales: totalSalesRow.total || 0,
             totalDebt: totalDebtRow.total || 0,
             topDebtors: decryptedDebtors,
+            monthlyRevenue: monthlyRevenue.reverse()
         });
     } catch (error: any) {
         res.status(500).json({ error: 'Failed to get dashboard summary' });

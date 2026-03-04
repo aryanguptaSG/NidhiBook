@@ -1,13 +1,35 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import { Plus, Search, Package } from 'lucide-react';
+import { useAuth } from '../context/AuthContext';
 
 export function Products() {
     const [searchTerm, setSearchTerm] = useState('');
+    const { user } = useAuth();
+    const [products, setProducts] = useState<any[]>([]);
 
-    const products = [
-        { id: '1', sku: 'SKU-001', name: 'Premium Cement 50kg', category: 'Materials', price: 420 },
-        { id: '2', sku: 'SKU-002', name: 'Steel TMT Bar 12mm', category: 'Materials', price: 85 },
-    ];
+    useEffect(() => {
+        const fetchProducts = async () => {
+            if (!user) return;
+            try {
+                const token = await user.getIdToken();
+                const res = await fetch('http://localhost:4578/api/products', {
+                    headers: { Authorization: `Bearer ${token}` }
+                });
+                if (res.ok) {
+                    const json = await res.json();
+                    setProducts(json);
+                }
+            } catch (err) {
+                console.error("Products fetch error", err);
+            }
+        };
+        fetchProducts();
+    }, [user]);
+
+    const filtered = products.filter(p =>
+        p.name?.toLowerCase().includes(searchTerm.toLowerCase()) ||
+        p.sku?.includes(searchTerm)
+    );
 
     return (
         <div className="p-8 h-full flex flex-col animate-fade-in">
@@ -46,7 +68,7 @@ export function Products() {
                             </tr>
                         </thead>
                         <tbody>
-                            {products.map((p) => (
+                            {filtered.map((p) => (
                                 <tr key={p.id} className="border-b border-slate-100 hover:bg-brand-50/30 transition-colors group cursor-pointer">
                                     <td className="py-4 pl-6 font-mono text-sm font-semibold text-slate-500">{p.sku}</td>
                                     <td className="py-4 font-bold text-dark-100 flex items-center space-x-3">

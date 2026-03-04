@@ -1,7 +1,6 @@
 import { app, BrowserWindow, ipcMain } from 'electron';
 import path from 'path';
 import { fileURLToPath } from 'url';
-import { spawn } from 'child_process';
 import { setupSecurity } from './security.js';
 
 const currentFile = fileURLToPath(import.meta.url);
@@ -34,6 +33,7 @@ async function createWindow() {
             preload: path.join(currentDir, 'preload.js'),
             contextIsolation: true,
             nodeIntegration: false,
+            devTools: true,
         },
     });
 
@@ -41,6 +41,10 @@ async function createWindow() {
 
     try {
         await startExpressServer();
+
+        if (isDev) {
+            mainWindow.webContents.openDevTools({ mode: 'detach' });
+        }
 
         if (VITE_DEV_SERVER_URL) {
             mainWindow.loadURL(VITE_DEV_SERVER_URL);

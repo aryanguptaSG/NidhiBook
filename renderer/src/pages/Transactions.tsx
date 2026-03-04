@@ -1,11 +1,29 @@
-import React from 'react';
+import React, { useState, useEffect } from 'react';
 import { Plus, Filter } from 'lucide-react';
+import { useAuth } from '../context/AuthContext';
 
 export function Transactions() {
-    const transactions = [
-        { id: '1', date: '2026-03-04', customer: 'Ramesh Singh', amount: 12500, balance_added: 12500 },
-        { id: '2', date: '2026-03-03', customer: 'XYZ Enterprises', amount: 45000, balance_added: 0 },
-    ];
+    const { user } = useAuth();
+    const [transactions, setTransactions] = useState<any[]>([]);
+
+    useEffect(() => {
+        const fetchTransactions = async () => {
+            if (!user) return;
+            try {
+                const token = await user.getIdToken();
+                const res = await fetch('http://localhost:4578/api/transactions', {
+                    headers: { Authorization: `Bearer ${token}` }
+                });
+                if (res.ok) {
+                    const json = await res.json();
+                    setTransactions(json);
+                }
+            } catch (err) {
+                console.error("Transactions fetch error", err);
+            }
+        };
+        fetchTransactions();
+    }, [user]);
 
     return (
         <div className="p-8 h-full flex flex-col animate-fade-in">

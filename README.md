@@ -1,55 +1,75 @@
-# NidhiBook Desktop Application
-**Highly Secure, Offline-First, Customer & Transaction Management for Windows, macOS, and Linux.**
+# NidhiBook - Secure Offline-First Business Management
 
-## Product Vision
-NidhiBook empowers businesses with a completely private, offline-capable desktop management system. The core philosophy is that "The Cloud" is only for verifying subscriptions—data strictly never leaves the local business machine. The application achieves fintech-grade privacy by isolating the React user interface from a locally embedded, highly secure Express.js server that encrypts all operational data locally via SQLite.
+## 1. Product Vision
+NidhiBook is a production-grade, enterprise-scale, fully encrypted, offline-first desktop application designed for businesses to securely manage their Customers, Products, and Transactions. It serves as a unified financial and inventory overview system operating entirely within the localized constraints of the host machine, ensuring absolute data privacy.
 
-## Security Philosophy
-1. **Zero-Knowledge Backend:** The cloud API and Firestore instances only track Business Subscription logic (expiry date, active status), absolutely zero PII or transaction data reaches the cloud.
-2. **Offline First:** After an initial login and subscription verification, the app behaves beautifully offline until the subscription cache expires.
-3. **Database Encryption:** All critical records (Name, Phone, Aadhaar, Address) in the embedded `better-sqlite3` database are symmetrically encrypted via `AES-256-GCM` before entry.
-4. **OS Protected:** Encryption keys are never stored in plain text code. Master keys are kept in the Operating System's secure keychain (Windows Credential Vault / macOS Keychain / Linux Secret Service).
+## 2. Security Philosophy
+Data sovereignty is the core pillar of NidhiBook:
+- **Zero-Knowledge Architecture:** The cloud backend (Firebase) only verifies the subscription status. It never sees, touches, or transmits any operational business data.
+- **Encryption at Rest:** All sensitive local data (customer PII, transaction values) is symmetrically encrypted in the SQLite database before being written to disk using AES-256-GCM.
+- **Ephemeral Keying:** The master key is derived via Argon2, protected by the OS Secure Enclave (Keychain/Credential Vault), and resides only in volatile memory during an active session.
 
-## Setup Guide & Development
+## 3. Architecture Overview
+NidhiBook utilizes a 3-tier localized architecture:
+- **Cloud Layer (Authentication):** Firebase Auth and Firestore handle subscription lifecycle and generic business metadata.
+- **Local Application Layer (Backend):** An independent Express.js REST API runs locally (port 4578), powered by `better-sqlite3`. This layer handles all encryption, decryption, and database I/O.
+- **Presentation Layer (Frontend):** A React (Vite) application rendered inside an isolated Electron window communicating rigidly with the local Express API over HTTP.
 
-### Requirements
-- Node.js LTS (v20+)
-- Python, node-gyp (required to build `better-sqlite3` native binaries)
-- Firebase Admin SDK credentials
+## 4. Folder Structure
+```text
+/NidhiBook
+│
+├── /main             # Electron Main Process (Window Management, Security)
+├── /backend          # Express.js Local REST API (Controllers, Routes)
+├── /database         # SQLite connection and Schema definitions
+├── /encryption       # AES-256-GCM buffers and Argon2 Key derivation
+├── /renderer         # React UI (Vite, TailwindCSS, Framer Motion)
+│   └── /src
+│       ├── /components
+│       ├── /pages
+│       ├── /context
+│       └── /services # Firebase Auth Client Initialization
+├── /types            # Global TypeScript Definitions
+├── /utils            # Global utility helpers
+```
 
-### Running Locally
+## 5. Setup Guide
+1. **Prerequisites:** Node LTS installed.
+2. **Clone/Install:**
+   ```bash
+   git clone <repository-url>
+   cd NidhiBook
+   npm install
+   ```
+3. **Environment setup:**
+   Create a `.env` file referencing the `.env.example` structure with your Firebase Client SDK configuration.
+
+## 6. Development Workflow
+The environment operates concurrently. We orchestrate Vite for the React frontend alongside `tsc` for the Node backend, encapsulated by Electron.
 ```bash
-npm install
+# Starts Express, Vite HMR, and the Electron Window
 npm run dev
-# This command runs Concurrent:
-# 1. Vite Server (React Renderer)
-# 2. tsc compilation (Express & Electron Main)
-# 3. Electron Window
 ```
 
-## Encryption Design
-The system uses the `crypto` native Node package.
-- A strong 32-byte key is derived from the Master Key (using `Argon2` or `pbkdf2`).
-- A unique 16-byte IV is generated per database row insert.
-- Fields are encrypted and stored in `BLOB` columns as `[16-byte IV][16-byte AuthTag][Ciphertext]`.
-- React knows nothing about this; Express acts as an intermediary, returning rich JSON. 
+## 7. Encryption Design Explanation
+NidhiBook employs symmetric encryption specifically utilizing **AES-256-GCM**. Every sensitive field string is transformed into a Buffer composing of the Initialization Vector (IV), the AuthTag, and the Ciphertext. 
 
-## Subscription Flow
-1. **Launch:** React app asks Firebase Auth for status.
-2. **Login Input:** Email/Password via Firebase.
-3. **Validation:** Frontend fetches Firestore `businesses/{uid}`.
-4. **Local Init:** If `status === active`, pass validation material to the Express backend to initialize or unlock the SQLite database.
-5. **Cache:** Store offline timestamp cache. 
+Key generation happens primarily through a master password run against **Argon2** derivation. This derived buffer key is kept dynamically in the Express runtime memory and purged upon application close or session lock. 
 
-## Production Build
-We use `electron-builder` to package the app.
+## 8. Subscription Flow
+1. User logs in via constraints applied by `firebase-admin` and the Firebase localized SDK.
+2. The UI queries the Firestore `businesses` collection. 
+3. If `subscriptionStatus === active` and `expiryDate > now`, the layout unlocks. 
+4. A session token is issued to the local Express backend which validates the Firebase Token IDs to grant data-access mechanically.
+
+## 9. Production Build Instructions
+The project utilizes `electron-builder`. Code is obfuscated and node functionality is rigorously isolated from the renderer via `contextIsolation: true`.
 ```bash
-npm run build
-npm run package:win
-npm run package:mac
-npm run package:linux
+npm run build         # Compiles Typescript to dist-electron and dist
+npm run package:mac   # Builds .dmg installer
+npm run package:win   # Builds .exe NSIS installer
+npm run package:linux # Builds .AppImage installer
 ```
-The build pipeline bundles React statically, transpiles Express and Electron main, and restricts permissions securely.
 
-## Future Android/iOS Integration Plan
-While NidhiBook currently keeps operational data strictly local to the PC, future mobile app integrations will utilize a completely self-hosted LAN Sync protocol. The mobile app would connect to the desktop Express server over Local Wi-Fi (LAN) to act as a secondary client, ensuring the Zero-Knowledge Cloud philosophy remains unbroken.
+## 10. Future Android/iOS Integration Plan
+The Express backend is structurally decoupled from the Electron shell process explicitly to allow future native clients (React Native / Flutter) to communicate with this identical local API instance over an authenticated local network (LAN) tunnel or securely synced encrypted payloads.

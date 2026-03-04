@@ -15,7 +15,7 @@ export default defineConfig({
                 entry: path.resolve(__dirname, 'main/index.ts'),
                 vite: {
                     build: {
-                        outDir: 'dist-electron/main',
+                        outDir: path.resolve(__dirname, 'dist-electron/main'),
                         rollupOptions: {
                             external: ['better-sqlite3', 'express', 'cors', 'argon2', 'firebase-admin'],
                         },
@@ -29,7 +29,14 @@ export default defineConfig({
                 },
                 vite: {
                     build: {
-                        outDir: 'dist-electron/main',
+                        minify: false,
+                        outDir: path.resolve(__dirname, 'dist-electron/main'),
+                        rollupOptions: {
+                            output: {
+                                format: 'cjs',
+                                entryFileNames: '[name].js',
+                            },
+                        },
                     },
                 },
             },
