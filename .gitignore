@@ -1,0 +1,22 @@
+# Node and build outputs
+node_modules/
+dist/
+dist-electron/
+.tsc-out/
+
+# Environment Variables
+.env
+.env.local
+*.env
+
+# SQLite Databases (Local Dev)
+*.db
+*.sqlite
+*.sqlite3
+*-wal
+*-shm
+nidhibook.db
+
+# OS Files
+.DS_Store
+Thumbs.db

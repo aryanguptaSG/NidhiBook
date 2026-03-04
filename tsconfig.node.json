@@ -1,0 +1,31 @@
+{
+    "compilerOptions": {
+        "composite": true,
+        "target": "ES2022",
+        "lib": [
+            "ES2022"
+        ],
+        "module": "ESNext",
+        "moduleResolution": "bundler",
+        "esModuleInterop": true,
+        "strict": true,
+        "skipLibCheck": true,
+        "outDir": ".tsc-out",
+        "types": [
+            "node",
+            "express",
+            "better-sqlite3",
+            "cors"
+        ]
+    },
+    "include": [
+        "main/**/*.ts",
+        "backend/**/*.ts",
+        "database/**/*.ts",
+        "encryption/**/*.ts",
+        "firebase/**/*.ts",
+        "types/**/*.ts",
+        "utils/**/*.ts",
+        "vite.config.ts"
+    ]
+}
