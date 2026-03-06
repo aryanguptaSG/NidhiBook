@@ -2,10 +2,12 @@ import crypto from 'crypto';
 import argon2 from 'argon2';
 import { safeStorage } from 'electron';
 
-let runtimeDerivedKey: Buffer | null = null;
+// Use global to ensure the key is shared across module instances if duplicated by bundler
+const getGlobalKey = () => (global as any).runtimeDerivedKey as Buffer | null;
+const setGlobalKey = (key: Buffer | null) => { (global as any).runtimeDerivedKey = key; };
 
 export function getDerivedKey() {
-    return runtimeDerivedKey;
+    return getGlobalKey();
 }
 
 export async function generateMasterKey(password: string): Promise<string> {
@@ -25,26 +27,29 @@ export async function generateMasterKey(password: string): Promise<string> {
 
 export async function deriveKeyForSession(password: string, saltHex: string): Promise<void> {
     const salt = Buffer.from(saltHex, 'hex');
-    runtimeDerivedKey = await argon2.hash(password, {
+    const key = await argon2.hash(password, {
         salt,
         type: argon2.argon2id,
         raw: true,
         hashLength: 32,
-    }) as unknown as Buffer; // argon2 raw returns Buffer
+    }) as unknown as Buffer;
+    setGlobalKey(key);
     console.log('[Encryption] Runtime AES-256 key secured in memory.');
 }
 
 export function lockSession() {
-    if (runtimeDerivedKey) {
-        crypto.randomFillSync(runtimeDerivedKey);
-        runtimeDerivedKey = null;
+    const key = getGlobalKey();
+    if (key) {
+        crypto.randomFillSync(key);
+        setGlobalKey(null);
     }
     console.log('[Encryption] Session locked, keys purged.');
 }
 
 export function initDevKey() {
-    if (process.env.NODE_ENV !== 'production' && !runtimeDerivedKey) {
-        runtimeDerivedKey = crypto.createHash('sha256').update('NIDHIBOOK_DEV_SUPER_SECRET_KEY!^^').digest();
-        console.log('[Encryption] Dev key initialized.');
+    if (process.env.NODE_ENV !== 'production' && !getGlobalKey()) {
+        const key = crypto.createHash('sha256').update('NIDHIBOOK_DEV_SUPER_SECRET_KEY!^^').digest();
+        setGlobalKey(key);
+        console.log('[Encryption] Dev key initialized. Length:', key.length);
     }
 }

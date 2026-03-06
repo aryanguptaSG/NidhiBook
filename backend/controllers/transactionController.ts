@@ -1,22 +1,40 @@
 import { Request, Response } from 'express';
-import { getDatabase } from '../../database/connection';
-import { decryptField } from '../../encryption/cipher';
-import crypto from 'crypto';
+import { getPrisma } from '../../database/connection';
 
-export function getTransactions(req: Request, res: Response) {
+export async function getTransactions(req: Request, res: Response) {
     try {
-        const db = getDatabase();
-        const txs = db.prepare(`
-      SELECT t.*, c.name as customer_name
-      FROM transactions t
-      JOIN customers c ON t.customer_id = c.id
-      ORDER BY t.date DESC
-      LIMIT 100
-    `).all() as any[];
+        const prisma = getPrisma();
+        const txs = await prisma.transaction.findMany({
+            take: 100,
+            orderBy: { date: 'desc' },
+            include: {
+                customer: {
+                    select: { name: true }
+                },
+                items: {
+                    include: {
+                        product: {
+                            select: { name: true, sku: true }
+                        }
+                    }
+                }
+            }
+        });
 
         const transactions = txs.map(t => ({
             ...t,
-            customer_name: decryptField(t.customer_name)
+            customer_name: t.customer.name,
+            customer_id: t.customerId,
+            total_amount: t.totalAmount,
+            subtotal: t.subtotal,
+            discount: t.discount,
+            transport_cost: t.transportCost,
+            labour_cost: t.labourCost,
+            items: t.items.map(item => ({
+                ...item,
+                product_name: item.product.name,
+                product_sku: item.product.sku
+            }))
         }));
 
         res.json(transactions);
@@ -26,75 +44,91 @@ export function getTransactions(req: Request, res: Response) {
     }
 }
 
-export function createTransaction(req: Request, res: Response) {
+export async function createTransaction(req: Request, res: Response) {
     try {
         const {
             customer_id, items,
             subtotal, discount, transport_cost, labour_cost, total_amount
         } = req.body;
 
-        const db = getDatabase();
-        const id = crypto.randomUUID();
+        const prisma = getPrisma();
 
-        const insertTx = db.transaction(() => {
-            db.prepare(`
-        INSERT INTO transactions (id, customer_id, total_amount, subtotal, discount, transport_cost, labour_cost)
-        VALUES (?, ?, ?, ?, ?, ?, ?)
-      `).run(id, customer_id, total_amount, subtotal, discount, transport_cost, labour_cost);
+        const result = await prisma.$transaction(async (tx) => {
+            const transaction = await tx.transaction.create({
+                data: {
+                    customerId: customer_id,
+                    totalAmount: parseFloat(total_amount.toString()),
+                    subtotal: parseFloat(subtotal.toString()),
+                    discount: parseFloat(discount.toString()),
+                    transportCost: parseFloat(transport_cost.toString()),
+                    labourCost: parseFloat(labour_cost.toString()),
+                    items: {
+                        create: items.map((item: any) => ({
+                            productId: item.product_id,
+                            quantity: parseFloat(item.quantity.toString()),
+                            rate: parseFloat(item.rate.toString()),
+                            perProductDiscount: parseFloat((item.per_product_discount || 0).toString())
+                        }))
+                    }
+                }
+            });
 
-            const insertItem = db.prepare(`
-        INSERT INTO transaction_items (id, transaction_id, product_id, quantity, rate, per_product_discount)
-        VALUES (?, ?, ?, ?, ?, ?)
-      `);
+            await tx.customer.update({
+                where: { id: customer_id },
+                data: { balance: { increment: parseFloat(total_amount.toString()) } }
+            });
 
-            for (const item of items) {
-                insertItem.run(crypto.randomUUID(), id, item.product_id, item.quantity, item.rate, item.per_product_discount || 0);
-            }
-
-            db.prepare(`UPDATE customers SET balance = balance + ? WHERE id = ?`).run(total_amount, customer_id);
+            return transaction;
         });
 
-        insertTx();
-        res.status(201).json({ id, success: true });
+        res.status(201).json({ id: result.id, success: true });
     } catch (error: any) {
         console.error('createTransaction error:', error);
         res.status(500).json({ error: 'Failed to create transaction' });
     }
 }
 
-export function getDashboardSummary(req: Request, res: Response) {
+export async function getDashboardSummary(req: Request, res: Response) {
     try {
-        const db = getDatabase();
+        const prisma = getPrisma();
 
-        const totalSalesRow = db.prepare('SELECT SUM(total_amount) as total FROM transactions').get() as any;
-        const totalDebtRow = db.prepare('SELECT SUM(balance) as total FROM customers').get() as any;
+        const totalSalesAggregate = await prisma.transaction.aggregate({
+            _sum: { totalAmount: true }
+        });
+        const totalDebtAggregate = await prisma.customer.aggregate({
+            _sum: { balance: true }
+        });
 
-        const topDebtors = db.prepare(`
-      SELECT id, name, balance FROM customers
-      WHERE balance > 0
-      ORDER BY balance DESC LIMIT 10
-    `).all() as any[];
+        const topDebtors = await prisma.customer.findMany({
+            where: { balance: { gt: 0 } },
+            orderBy: { balance: 'desc' },
+            take: 10,
+            select: { id: true, name: true, balance: true }
+        });
 
         const decryptedDebtors = topDebtors.map(d => ({
-            ...d,
-            name: decryptField(d.name)
+            id: d.id,
+            name: d.name,
+            total_debt: d.balance
         }));
 
-        const monthlyRevenue = db.prepare(`
-      SELECT strftime('%Y-%m', date) as month, SUM(total_amount) as total
-      FROM transactions
-      GROUP BY month
-      ORDER BY month DESC
-      LIMIT 12
-    `).all();
+        // Use raw query for strftime in SQLite
+        const monthlyRevenue: any[] = await prisma.$queryRawUnsafe(`
+            SELECT strftime('%Y-%m', date) as name, SUM(totalAmount) as revenue
+            FROM "Transaction"
+            GROUP BY name
+            ORDER BY name DESC
+            LIMIT 12
+        `);
 
         res.json({
-            totalSales: totalSalesRow.total || 0,
-            totalDebt: totalDebtRow.total || 0,
+            totalSales: totalSalesAggregate._sum.totalAmount || 0,
+            totalDebt: totalDebtAggregate._sum.balance || 0,
             topDebtors: decryptedDebtors,
             monthlyRevenue: monthlyRevenue.reverse()
         });
     } catch (error: any) {
+        console.error('getDashboardSummary error:', error);
         res.status(500).json({ error: 'Failed to get dashboard summary' });
     }
 }

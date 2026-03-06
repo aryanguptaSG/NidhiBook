@@ -5,14 +5,17 @@
     "type": "module",
     "main": "dist-electron/main/index.js",
     "scripts": {
+        "clean": "node scripts/cleanup.js",
         "dev": "concurrently \"vite\" \"tsc -w -p tsconfig.node.json\"",
         "build": "tsc -p tsconfig.node.json && vite build",
         "package:mac": "npm run build && electron-builder --mac",
         "package:win": "npm run build && electron-builder --win",
-        "package:linux": "npm run build && electron-builder --linux"
+        "package:linux": "npm run build && electron-builder --linux",
+        "package": "bash scripts/build-all.sh"
     },
     "dependencies": {
         "@headlessui/react": "^2.1.2",
+        "@prisma/client": "^5.22.0",
         "@vitejs/plugin-react": "^5.1.4",
         "argon2": "^0.40.3",
         "better-sqlite3": "^11.1.2",
@@ -29,6 +32,7 @@
         "zod": "^3.23.8"
     },
     "devDependencies": {
+        "@electron/rebuild": "^4.0.3",
         "@types/better-sqlite3": "^7.6.11",
         "@types/cors": "^2.8.17",
         "@types/express": "^4.17.21",
@@ -40,6 +44,7 @@
         "electron": "^31.3.1",
         "electron-builder": "^24.13.3",
         "postcss": "^8.5.8",
+        "prisma": "^5.22.0",
         "tailwindcss": "^3.4.19",
         "typescript": "^5.5.4",
         "vite": "^5.4.0",
@@ -52,9 +57,17 @@
         "directories": {
             "output": "release"
         },
+        "asar": true,
+        "asarUnpack": [
+            "generated/**/*",
+            "node_modules/better-sqlite3/**/*",
+            "node_modules/argon2/**/*"
+        ],
         "files": [
             "dist/**/*",
-            "dist-electron/**/*"
+            "dist-electron/**/*",
+            "prisma/**/*",
+            "generated/**/*"
         ],
         "extraMetadata": {
             "main": "dist-electron/main/index.js"

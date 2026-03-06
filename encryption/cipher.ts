@@ -12,10 +12,23 @@ export function encryptField(plainText: string | null | undefined): Buffer | nul
     if (!plainText) return null;
 
     const key = getDerivedKey();
-    if (!key) throw new Error('Encryption key not initialized');
+    if (!key) {
+        console.error('[Cipher] Encryption key not initialized!');
+        throw new Error('Encryption key not initialized');
+    }
+
+    console.log(`[Cipher] Key length: ${key.length}, isBuffer: ${Buffer.isBuffer(key)}`);
+    if (key.length !== 32) {
+        console.error('[Cipher] Invalid key length detected!', key.length);
+        throw new Error(`Invalid key length: ${key.length}`);
+    }
+
+    // Ensure it's a clean Node.js Buffer
+    const cleanKey = Buffer.alloc(32);
+    key.copy(cleanKey);
 
     const iv = crypto.randomBytes(IV_LENGTH);
-    const cipher = crypto.createCipheriv(ALGORITHM, iv, key);
+    const cipher = crypto.createCipheriv(ALGORITHM, iv, cleanKey);
 
     const encrypted = Buffer.concat([
         cipher.update(plainText, 'utf8'),

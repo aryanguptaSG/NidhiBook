@@ -14,8 +14,6 @@ const firebaseConfig = {
 
 if (firebaseConfig.apiKey.includes("MOCK")) {
     console.warn("⚠️ Firebase is running with MOCK keys! Check your web-portal/.env file.");
-} else {
-    console.log("✅ Firebase initialized with project:", firebaseConfig.projectId);
 }
 
 export const app = initializeApp(firebaseConfig);

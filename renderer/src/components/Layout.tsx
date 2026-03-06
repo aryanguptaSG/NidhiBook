@@ -1,13 +1,16 @@
 import React, { useState } from 'react';
 import { Sidebar } from './Sidebar';
+import { useAuth } from '../context/AuthContext';
 import { motion, AnimatePresence } from 'framer-motion';
 import { Dashboard } from '../pages/Dashboard';
 import { Customers } from '../pages/Customers';
 import { Products } from '../pages/Products';
 import { Transactions } from '../pages/Transactions';
+import { LogOut } from 'lucide-react';
 
 export function Layout() {
     const [currentTab, setCurrentTab] = useState('dashboard');
+    const { businessData, logout } = useAuth();
 
     const renderContent = () => {
         switch (currentTab) {
@@ -20,35 +23,53 @@ export function Layout() {
     };
 
     return (
-        <div className="flex min-h-screen bg-brand-50 w-full overflow-hidden">
-            <Sidebar currentTab={currentTab} setTab={setCurrentTab} />
+        <div className="flex min-h-screen bg-dark-300 w-full overflow-hidden text-slate-200">
+            <Sidebar currentTab={currentTab} setTab={setCurrentTab} businessData={businessData} />
 
-            <main className="flex-1 flex flex-col overflow-y-auto relative">
-                <header className="h-20 bg-white/80 backdrop-blur-md border-b border-brand-100 flex items-center justify-between px-8 shadow-sm">
-                    <h2 className="text-2xl font-bold text-dark-100 capitalize">{currentTab}</h2>
-                    <div className="flex items-center space-x-4">
-                        <div className="px-4 py-1.5 bg-emerald-100 text-emerald-800 rounded-full text-sm font-semibold flex items-center shadow-sm">
-                            <div className="w-2 h-2 rounded-full bg-emerald-500 mr-2 animate-pulse"></div>
-                            Active Subscription
+            <main className="flex-1 flex flex-col overflow-hidden relative">
+                {/* Background glow effects */}
+                <div className="absolute top-0 right-0 w-[500px] h-[500px] bg-brand-500/5 blur-[120px] rounded-full pointer-events-none"></div>
+
+                <header className="h-20 glass-panel border-b border-white/5 flex items-center justify-between px-8 z-20">
+                    <div className="flex items-center">
+                        <h2 className="text-2xl font-black text-white capitalize tracking-tight glow-text">{currentTab}</h2>
+                    </div>
+
+                    <div className="flex items-center space-x-6">
+                        <div className="hidden md:flex flex-col items-end">
+                            <div className="flex items-center text-[10px] font-black uppercase tracking-[0.2em] text-brand-400 mb-0.5">
+                                <span className="w-1.5 h-1.5 rounded-full bg-brand-500 mr-2 animate-pulse shadow-[0_0_8px_rgba(20,184,166,0.8)]"></span>
+                                Securely Protected
+                            </div>
+                            <div className="text-xs font-bold text-slate-500">
+                                Your data is safe
+                            </div>
                         </div>
-                        <div className="w-10 h-10 bg-brand-100 text-brand-700 rounded-full flex items-center justify-center font-bold text-lg shadow-inner">
-                            A
-                        </div>
+
+                        <button
+                            onClick={() => logout()}
+                            className="w-10 h-10 rounded-xl bg-white/5 border border-white/10 hover:bg-white/10 hover:text-rose-500 transition-all flex items-center justify-center group"
+                            title="Sign Out"
+                        >
+                            <LogOut size={20} />
+                        </button>
                     </div>
                 </header>
 
-                <AnimatePresence mode="wait">
-                    <motion.div
-                        key={currentTab}
-                        initial={{ opacity: 0, y: 10 }}
-                        animate={{ opacity: 1, y: 0 }}
-                        exit={{ opacity: 0, y: -10 }}
-                        transition={{ duration: 0.2 }}
-                        className="flex-1 relative"
-                    >
-                        {renderContent()}
-                    </motion.div>
-                </AnimatePresence>
+                <div className="flex-1 overflow-y-auto relative p-8">
+                    <AnimatePresence mode="wait">
+                        <motion.div
+                            key={currentTab}
+                            initial={{ opacity: 0, y: 10, filter: 'blur(8px)' }}
+                            animate={{ opacity: 1, y: 0, filter: 'blur(0px)' }}
+                            exit={{ opacity: 0, y: -10, filter: 'blur(8px)' }}
+                            transition={{ duration: 0.3, ease: [0.16, 1, 0.3, 1] }}
+                            className="h-full"
+                        >
+                            {renderContent()}
+                        </motion.div>
+                    </AnimatePresence>
+                </div>
             </main>
         </div>
     );

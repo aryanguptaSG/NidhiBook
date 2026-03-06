@@ -17,7 +17,19 @@ export default defineConfig({
                     build: {
                         outDir: path.resolve(__dirname, 'dist-electron/main'),
                         rollupOptions: {
-                            external: ['better-sqlite3', 'express', 'cors', 'argon2', 'firebase-admin'],
+                            output: {
+                                format: 'cjs',
+                            },
+                            external: [
+                                'better-sqlite3',
+                                'express',
+                                'cors',
+                                'argon2',
+                                'firebase-admin',
+                                '@prisma/client',
+                                '.prisma/client',
+                                '../generated/prisma-client/index.js'
+                            ],
                         },
                     },
                 },
@@ -48,7 +60,8 @@ export default defineConfig({
         },
     },
     build: {
-        outDir: 'dist',
+        outDir: '../dist',
+        emptyOutDir: true,
     },
     server: {
         port: 5173,

@@ -3,7 +3,35 @@
 @tailwind utilities;
 
 @layer base {
-  body {
-    @apply bg-brand-50 text-dark-100 font-sans antialiased;
-  }
+    body {
+        @apply bg-dark-300 text-slate-200 font-sans antialiased;
+        background-color: #020617;
+    }
+}
+
+.glass-panel {
+    background: rgba(15, 23, 42, 0.6);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.glow-text {
+    text-shadow: 0 0 30px rgba(20, 184, 166, 0.4);
+}
+
+.animate-fade-in {
+    animation: fadeIn 0.6s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(10px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
 }

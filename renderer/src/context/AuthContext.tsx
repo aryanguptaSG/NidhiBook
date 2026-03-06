@@ -7,6 +7,7 @@ interface AuthContextType {
     user: User | null;
     loading: boolean;
     businessData: any | null;
+    isBlocked: boolean;
     login: (email: string, pass: string) => Promise<void>;
     logout: () => Promise<void>;
 }
@@ -17,16 +18,22 @@ const AuthContext = createContext<AuthContextType>({} as AuthContextType);
 export function AuthProvider({ children }: { children: React.ReactNode }) {
     const [user, setUser] = useState<User | null>(null);
     const [businessData, setBusinessData] = useState<any>(null);
+    const [isBlocked, setIsBlocked] = useState(false);
     const [loading, setLoading] = useState(true);
 
     useEffect(() => {
         // In strict development without real keys, auto-login for testing purposes
         if (import.meta.env.VITE_FIREBASE_API_KEY?.includes("MOCK_KEY")) {
-            setUser({ uid: 'mock-user', email: 'dev@nidhibook.local' } as User);
+            setUser({
+                uid: 'mock-user',
+                email: 'dev@nidhibook.local',
+                getIdToken: async () => 'DEV_MOCK_TOKEN'
+            } as any);
             setBusinessData({
                 businessName: "Acme Corp Dev",
                 subscriptionStatus: "active",
                 expiryDate: "2030-12-31T23:59:59Z",
+                registeredIp: 'mock-ip'
             });
             setLoading(false);
             return;
@@ -36,12 +43,25 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
             setUser(u);
             if (u) {
                 try {
-                    console.log("Attempting to fetch business data for UID:", u.uid);
                     const docRef = doc(db, 'businesses', u.uid);
                     const docSnap = await getDoc(docRef);
                     if (docSnap.exists()) {
-                        console.log("Business data found:", docSnap.data());
-                        setBusinessData(docSnap.data());
+                        const data = docSnap.data();
+                        setBusinessData(data);
+
+                        // Device Locking Check (IP Based)
+                        try {
+                            const ipRes = await fetch('https://api64.ipify.org?format=json');
+                            const ipData = await ipRes.json();
+                            const currentIp = ipData.ip;
+
+                            if (data.registeredIp && data.registeredIp !== 'unknown' && data.registeredIp !== currentIp) {
+                                console.error("Device IP Mismatch! Registered:", data.registeredIp, "Current:", currentIp);
+                                setIsBlocked(true);
+                            }
+                        } catch (ipErr) {
+                            console.warn("Failed to verify IP, assuming safe for now.", ipErr);
+                        }
                     } else {
                         console.warn("No business subscription mapping found for user:", u.uid);
                     }
@@ -50,6 +70,7 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
                 }
             } else {
                 setBusinessData(null);
+                setIsBlocked(false);
             }
             setLoading(false);
         });
@@ -57,16 +78,16 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
     }, []);
 
     const login = async (email: string, pass: string) => {
-        console.log("Firebase API Key (masked):", import.meta.env.VITE_FIREBASE_API_KEY?.substring(0, 8) + "...");
         if (import.meta.env.VITE_FIREBASE_API_KEY?.includes("MOCK_KEY")) {
-            console.log("Logging in with MOCK keys...");
-            setUser({ uid: 'mock-user', email } as User);
+            setUser({
+                uid: 'mock-user',
+                email,
+                getIdToken: async () => 'DEV_MOCK_TOKEN'
+            } as any);
             setBusinessData({ subscriptionStatus: "active" });
             return;
         }
-        console.log("Attempting Firebase login for:", email);
         await signInWithEmailAndPassword(auth, email, pass);
-        console.log("Firebase login successful!");
     };
 
     const logout = async () => {
@@ -78,7 +99,7 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
     };
 
     return (
-        <AuthContext.Provider value={{ user, businessData, loading, login, logout }}>
+        <AuthContext.Provider value={{ user, businessData, isBlocked, loading, login, logout }}>
             {children}
         </AuthContext.Provider>
     );

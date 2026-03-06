@@ -3,6 +3,8 @@ node_modules/
 dist/
 dist-electron/
 .tsc-out/
+/release/
+/web-portal/dist/
 
 # Environment Variables
 .env
@@ -20,3 +22,5 @@ nidhibook.db
 # OS Files
 .DS_Store
 Thumbs.db
+
+/generated/prisma

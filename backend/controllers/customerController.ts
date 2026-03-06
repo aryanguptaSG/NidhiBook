@@ -1,19 +1,17 @@
 import { Request, Response } from 'express';
-import { getDatabase } from '../../database/connection';
-import { encryptField, decryptField } from '../../encryption/cipher';
-import crypto from 'crypto';
+import { getPrisma } from '../../database/connection';
 
-export function getCustomers(req: Request, res: Response) {
+export async function getCustomers(req: Request, res: Response) {
     try {
-        const db = getDatabase();
-        const rows = db.prepare('SELECT * FROM customers ORDER BY created_at DESC').all() as any[];
+        const prisma = getPrisma();
+        const rows = await prisma.customer.findMany({
+            orderBy: { createdAt: 'desc' }
+        });
 
         const customers = rows.map(row => ({
             ...row,
-            name: decryptField(row.name),
-            phone: decryptField(row.phone),
-            aadhaar: decryptField(row.aadhaar),
-            address: decryptField(row.address),
+            created_at: row.createdAt,
+            updated_at: row.updatedAt
         }));
 
         res.json(customers);
@@ -23,68 +21,73 @@ export function getCustomers(req: Request, res: Response) {
     }
 }
 
-export function createCustomer(req: Request, res: Response) {
+export async function createCustomer(req: Request, res: Response) {
     try {
         const { name, phone, aadhaar, address, balance = 0 } = req.body;
 
-        // Encrypt sensitive fields
-        const encName = encryptField(name);
-        const encPhone = encryptField(phone);
-        const encAadhaar = encryptField(aadhaar);
-        const encAddress = encryptField(address);
-        const id = crypto.randomUUID();
+        const prisma = getPrisma();
+        const customer = await prisma.customer.create({
+            data: {
+                name,
+                phone,
+                aadhaar,
+                address,
+                balance: parseFloat(balance.toString())
+            }
+        });
 
-        const db = getDatabase();
-        const stmt = db.prepare(`
-      INSERT INTO customers (id, name, phone, aadhaar, address, balance)
-      VALUES (?, ?, ?, ?, ?, ?)
-    `);
-
-        stmt.run(id, encName, encPhone, encAadhaar, encAddress, balance);
-
-        res.status(201).json({ id, name, phone, aadhaar, address, balance, created_at: new Date() });
+        res.status(201).json({
+            ...customer,
+            name,
+            phone,
+            aadhaar,
+            address,
+            created_at: customer.createdAt,
+            updated_at: customer.updatedAt
+        });
     } catch (error: any) {
         console.error('createCustomer error:', error);
         res.status(500).json({ error: 'Failed to create customer' });
     }
 }
 
-export function updateCustomer(req: Request, res: Response) {
+export async function updateCustomer(req: Request, res: Response) {
     try {
         const { id } = req.params;
         const { name, phone, aadhaar, address, balance } = req.body;
 
-        const db = getDatabase();
-
-        // Fetch existing
-        const existing = db.prepare('SELECT * FROM customers WHERE id = ?').get(id) as any;
+        const prisma = getPrisma();
+        const existing = await prisma.customer.findUnique({ where: { id } });
         if (!existing) return res.status(404).json({ error: 'Customer not found' });
 
-        // Re-encrypt updated fields or keep old
-        const encName = name !== undefined ? encryptField(name) : existing.name;
-        const encPhone = phone !== undefined ? encryptField(phone) : existing.phone;
-        const encAadhaar = aadhaar !== undefined ? encryptField(aadhaar) : existing.aadhaar;
-        const encAddress = address !== undefined ? encryptField(address) : existing.address;
-        const updatedBalance = balance !== undefined ? balance : existing.balance;
+        const data: any = {};
+        if (name !== undefined) data.name = name;
+        if (phone !== undefined) data.phone = phone;
+        if (aadhaar !== undefined) data.aadhaar = aadhaar;
+        if (address !== undefined) data.address = address;
+        if (balance !== undefined) data.balance = parseFloat(balance.toString());
 
-        db.prepare(`
-      UPDATE customers 
-      SET name = ?, phone = ?, aadhaar = ?, address = ?, balance = ?, updated_at = CURRENT_TIMESTAMP
-      WHERE id = ?
-    `).run(encName, encPhone, encAadhaar, encAddress, updatedBalance, id);
+        const updated = await prisma.customer.update({
+            where: { id },
+            data
+        });
 
-        res.json({ id, name, phone, aadhaar, address, balance: updatedBalance });
+        res.json({
+            ...updated,
+            created_at: updated.createdAt,
+            updated_at: updated.updatedAt
+        });
     } catch (error: any) {
         console.error('updateCustomer error:', error);
         res.status(500).json({ error: 'Failed to update customer' });
     }
 }
 
-export function deleteCustomer(req: Request, res: Response) {
+export async function deleteCustomer(req: Request, res: Response) {
     try {
         const { id } = req.params;
-        const db = getDatabase();
-        db.prepare('DELETE FROM customers WHERE id = ?').run(id);
+        const prisma = getPrisma();
+        await prisma.customer.delete({ where: { id } });
         res.json({ success: true });
     } catch (error: any) {
         console.error('deleteCustomer error:', error);

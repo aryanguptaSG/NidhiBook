@@ -1,13 +1,46 @@
 import { app, BrowserWindow, ipcMain } from 'electron';
 import path from 'path';
+import fs from 'fs';
+import os from 'os';
+
+// CRITICAL: Setup logging at the ABSOLUTE TOP to catch early import crashes
+let logPath: string;
+try {
+    const userData = app.getPath('userData');
+    if (!fs.existsSync(userData)) fs.mkdirSync(userData, { recursive: true });
+    logPath = path.join(userData, 'nidhibook-error.log');
+} catch (e) {
+    logPath = path.join(os.tmpdir(), 'nidhibook-error.log');
+}
+
+function logError(error: any) {
+    const message = `[${new Date().toISOString()}] ${error.stack || error}\n`;
+    try {
+        fs.appendFileSync(logPath, message);
+    } catch (e) {
+        console.error('Failed to write to log file:', e);
+    }
+}
+
+process.on('uncaughtException', (error) => {
+    logError(error);
+    process.exit(1);
+});
+
+process.on('unhandledRejection', (error) => {
+    logError(error);
+});
+
 import { fileURLToPath } from 'url';
+import { startBackend } from '../backend/index.js';
 import { setupSecurity } from './security.js';
 
-const currentFile = fileURLToPath(import.meta.url);
-const currentDir = path.dirname(currentFile);
+const currentDir = typeof __dirname !== 'undefined'
+    ? __dirname
+    : path.dirname(fileURLToPath(import.meta.url));
 
 let mainWindow: BrowserWindow | null = null;
-let expressProcess: any = null;
+let serverInstance: any = null;
 
 const isDev = !app.isPackaged;
 const DIST_ELECTRON = path.join(currentDir, '../');
@@ -15,13 +48,14 @@ const DIST = path.join(DIST_ELECTRON, '../dist');
 // In dev, VITE_DEV_SERVER_URL is available
 const VITE_DEV_SERVER_URL = process.env.VITE_DEV_SERVER_URL;
 
-function startExpressServer(): Promise<void> {
-    return new Promise((resolve, reject) => {
-        // In production, the backend might be bundled or executed via node
-        // For now, we simulate starting an express server, wait 1 sec to mock db init
-        console.log('Starting Express Server placeholder...');
-        resolve();
-    });
+async function startLocalBackend(): Promise<void> {
+    try {
+        serverInstance = await startBackend();
+        console.log('[Main] Backend started successfully.');
+    } catch (error) {
+        console.error('[Main] Failed to start backend:', error);
+        throw error;
+    }
 }
 
 async function createWindow() {
@@ -40,7 +74,7 @@ async function createWindow() {
     setupSecurity(mainWindow);
 
     try {
-        await startExpressServer();
+        await startLocalBackend();
 
         if (isDev) {
             mainWindow.webContents.openDevTools({ mode: 'detach' });
@@ -60,13 +94,12 @@ async function createWindow() {
 app.whenReady().then(createWindow);
 
 app.on('window-all-closed', () => {
-    if (process.platform !== 'darwin') {
-        app.quit();
-    }
+    app.quit();
 });
 
 app.on('quit', () => {
-    if (expressProcess) {
-        expressProcess.kill();
+    if (serverInstance) {
+        console.log('[Main] Closing backend server...');
+        serverInstance.close();
     }
 });

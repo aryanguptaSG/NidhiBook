@@ -19,13 +19,21 @@ export default function Checkout() {
 
     const handleDummyPayment = async () => {
         setLoading(true);
-        console.log('Starting payment simulation for UID:', uid);
         try {
+            // Capture User IP
+            let registeredIp = 'unknown';
+            try {
+                const ipRes = await fetch('https://api64.ipify.org?format=json');
+                const ipData = await ipRes.json();
+                registeredIp = ipData.ip;
+            } catch (e) {
+                console.warn('Failed to capture IP, continuing anyway...');
+            }
+
             // Calculate expiry (1 year from now)
             const expiryDate = new Date();
             expiryDate.setFullYear(expiryDate.getFullYear() + 1);
 
-            console.log('Attempting to save to Firestore businesses collection...');
             // Save the business subscription directly to Firestore
             await setDoc(doc(db, 'businesses', uid), {
                 uid,
@@ -33,10 +41,10 @@ export default function Checkout() {
                 logoUrl: logoUrl || '',
                 ownerEmail: email,
                 subscriptionStatus: 'active',
+                registeredIp,
                 expiryDate: expiryDate.toISOString(),
                 createdAt: new Date().toISOString()
             });
-            console.log('Firestore write successful!');
 
             navigate('/success');
         } catch (err: any) {
