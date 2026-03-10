@@ -23,15 +23,17 @@ export async function getCustomers(req: Request, res: Response) {
 
 export async function createCustomer(req: Request, res: Response) {
     try {
-        const { name, phone, aadhaar, address, balance = 0 } = req.body;
+        const { name, phone, alternatePhone, aadhaar, address, notes, balance = 0 } = req.body;
 
         const prisma = getPrisma();
         const customer = await prisma.customer.create({
             data: {
                 name,
                 phone,
+                alternatePhone,
                 aadhaar,
                 address,
+                notes,
                 balance: parseFloat(balance.toString())
             }
         });
@@ -40,8 +42,10 @@ export async function createCustomer(req: Request, res: Response) {
             ...customer,
             name,
             phone,
+            alternatePhone,
             aadhaar,
             address,
+            notes,
             created_at: customer.createdAt,
             updated_at: customer.updatedAt
         });
@@ -54,7 +58,7 @@ export async function createCustomer(req: Request, res: Response) {
 export async function updateCustomer(req: Request, res: Response) {
     try {
         const { id } = req.params;
-        const { name, phone, aadhaar, address, balance } = req.body;
+        const { name, phone, alternatePhone, aadhaar, address, notes, balance } = req.body;
 
         const prisma = getPrisma();
         const existing = await prisma.customer.findUnique({ where: { id } });
@@ -63,8 +67,10 @@ export async function updateCustomer(req: Request, res: Response) {
         const data: any = {};
         if (name !== undefined) data.name = name;
         if (phone !== undefined) data.phone = phone;
+        if (alternatePhone !== undefined) data.alternatePhone = alternatePhone;
         if (aadhaar !== undefined) data.aadhaar = aadhaar;
         if (address !== undefined) data.address = address;
+        if (notes !== undefined) data.notes = notes;
         if (balance !== undefined) data.balance = parseFloat(balance.toString());
 
         const updated = await prisma.customer.update({

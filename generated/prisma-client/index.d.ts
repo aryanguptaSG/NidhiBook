@@ -2143,8 +2143,10 @@ export namespace Prisma {
     id: string | null
     name: string | null
     phone: string | null
+    alternatePhone: string | null
     aadhaar: string | null
     address: string | null
+    notes: string | null
     balance: number | null
     createdAt: Date | null
     updatedAt: Date | null
@@ -2154,8 +2156,10 @@ export namespace Prisma {
     id: string | null
     name: string | null
     phone: string | null
+    alternatePhone: string | null
     aadhaar: string | null
     address: string | null
+    notes: string | null
     balance: number | null
     createdAt: Date | null
     updatedAt: Date | null
@@ -2165,8 +2169,10 @@ export namespace Prisma {
     id: number
     name: number
     phone: number
+    alternatePhone: number
     aadhaar: number
     address: number
+    notes: number
     balance: number
     createdAt: number
     updatedAt: number
@@ -2186,8 +2192,10 @@ export namespace Prisma {
     id?: true
     name?: true
     phone?: true
+    alternatePhone?: true
     aadhaar?: true
     address?: true
+    notes?: true
     balance?: true
     createdAt?: true
     updatedAt?: true
@@ -2197,8 +2205,10 @@ export namespace Prisma {
     id?: true
     name?: true
     phone?: true
+    alternatePhone?: true
     aadhaar?: true
     address?: true
+    notes?: true
     balance?: true
     createdAt?: true
     updatedAt?: true
@@ -2208,8 +2218,10 @@ export namespace Prisma {
     id?: true
     name?: true
     phone?: true
+    alternatePhone?: true
     aadhaar?: true
     address?: true
+    notes?: true
     balance?: true
     createdAt?: true
     updatedAt?: true
@@ -2306,8 +2318,10 @@ export namespace Prisma {
     id: string
     name: string
     phone: string
+    alternatePhone: string | null
     aadhaar: string | null
     address: string | null
+    notes: string | null
     balance: number
     createdAt: Date
     updatedAt: Date
@@ -2336,8 +2350,10 @@ export namespace Prisma {
     id?: boolean
     name?: boolean
     phone?: boolean
+    alternatePhone?: boolean
     aadhaar?: boolean
     address?: boolean
+    notes?: boolean
     balance?: boolean
     createdAt?: boolean
     updatedAt?: boolean
@@ -2349,8 +2365,10 @@ export namespace Prisma {
     id?: boolean
     name?: boolean
     phone?: boolean
+    alternatePhone?: boolean
     aadhaar?: boolean
     address?: boolean
+    notes?: boolean
     balance?: boolean
     createdAt?: boolean
     updatedAt?: boolean
@@ -2360,8 +2378,10 @@ export namespace Prisma {
     id?: boolean
     name?: boolean
     phone?: boolean
+    alternatePhone?: boolean
     aadhaar?: boolean
     address?: boolean
+    notes?: boolean
     balance?: boolean
     createdAt?: boolean
     updatedAt?: boolean
@@ -2382,8 +2402,10 @@ export namespace Prisma {
       id: string
       name: string
       phone: string
+      alternatePhone: string | null
       aadhaar: string | null
       address: string | null
+      notes: string | null
       balance: number
       createdAt: Date
       updatedAt: Date
@@ -2784,8 +2806,10 @@ export namespace Prisma {
     readonly id: FieldRef<"Customer", 'String'>
     readonly name: FieldRef<"Customer", 'String'>
     readonly phone: FieldRef<"Customer", 'String'>
+    readonly alternatePhone: FieldRef<"Customer", 'String'>
     readonly aadhaar: FieldRef<"Customer", 'String'>
     readonly address: FieldRef<"Customer", 'String'>
+    readonly notes: FieldRef<"Customer", 'String'>
     readonly balance: FieldRef<"Customer", 'Float'>
     readonly createdAt: FieldRef<"Customer", 'DateTime'>
     readonly updatedAt: FieldRef<"Customer", 'DateTime'>
@@ -3148,11 +3172,13 @@ export namespace Prisma {
   }
 
   export type ProductAvgAggregateOutputType = {
-    price: number | null
+    weightPerUnit: number | null
+    pricePerUnit: number | null
   }
 
   export type ProductSumAggregateOutputType = {
-    price: number | null
+    weightPerUnit: number | null
+    pricePerUnit: number | null
   }
 
   export type ProductMinAggregateOutputType = {
@@ -3160,7 +3186,8 @@ export namespace Prisma {
     sku: string | null
     name: string | null
     category: string | null
-    price: number | null
+    weightPerUnit: number | null
+    pricePerUnit: number | null
     createdAt: Date | null
   }
 
@@ -3169,7 +3196,8 @@ export namespace Prisma {
     sku: string | null
     name: string | null
     category: string | null
-    price: number | null
+    weightPerUnit: number | null
+    pricePerUnit: number | null
     createdAt: Date | null
   }
 
@@ -3178,18 +3206,21 @@ export namespace Prisma {
     sku: number
     name: number
     category: number
-    price: number
+    weightPerUnit: number
+    pricePerUnit: number
     createdAt: number
     _all: number
   }
 
 
   export type ProductAvgAggregateInputType = {
-    price?: true
+    weightPerUnit?: true
+    pricePerUnit?: true
   }
 
   export type ProductSumAggregateInputType = {
-    price?: true
+    weightPerUnit?: true
+    pricePerUnit?: true
   }
 
   export type ProductMinAggregateInputType = {
@@ -3197,7 +3228,8 @@ export namespace Prisma {
     sku?: true
     name?: true
     category?: true
-    price?: true
+    weightPerUnit?: true
+    pricePerUnit?: true
     createdAt?: true
   }
 
@@ -3206,7 +3238,8 @@ export namespace Prisma {
     sku?: true
     name?: true
     category?: true
-    price?: true
+    weightPerUnit?: true
+    pricePerUnit?: true
     createdAt?: true
   }
 
@@ -3215,7 +3248,8 @@ export namespace Prisma {
     sku?: true
     name?: true
     category?: true
-    price?: true
+    weightPerUnit?: true
+    pricePerUnit?: true
     createdAt?: true
     _all?: true
   }
@@ -3311,7 +3345,8 @@ export namespace Prisma {
     sku: string
     name: string
     category: string | null
-    price: number | null
+    weightPerUnit: number | null
+    pricePerUnit: number | null
     createdAt: Date
     _count: ProductCountAggregateOutputType | null
     _avg: ProductAvgAggregateOutputType | null
@@ -3339,7 +3374,8 @@ export namespace Prisma {
     sku?: boolean
     name?: boolean
     category?: boolean
-    price?: boolean
+    weightPerUnit?: boolean
+    pricePerUnit?: boolean
     createdAt?: boolean
     transactionItems?: boolean | Product$transactionItemsArgs<ExtArgs>
     _count?: boolean | ProductCountOutputTypeDefaultArgs<ExtArgs>
@@ -3350,7 +3386,8 @@ export namespace Prisma {
     sku?: boolean
     name?: boolean
     category?: boolean
-    price?: boolean
+    weightPerUnit?: boolean
+    pricePerUnit?: boolean
     createdAt?: boolean
   }, ExtArgs["result"]["product"]>
 
@@ -3359,7 +3396,8 @@ export namespace Prisma {
     sku?: boolean
     name?: boolean
     category?: boolean
-    price?: boolean
+    weightPerUnit?: boolean
+    pricePerUnit?: boolean
     createdAt?: boolean
   }
 
@@ -3379,7 +3417,8 @@ export namespace Prisma {
       sku: string
       name: string
       category: string | null
-      price: number | null
+      weightPerUnit: number | null
+      pricePerUnit: number | null
       createdAt: Date
     }, ExtArgs["result"]["product"]>
     composites: {}
@@ -3779,7 +3818,8 @@ export namespace Prisma {
     readonly sku: FieldRef<"Product", 'String'>
     readonly name: FieldRef<"Product", 'String'>
     readonly category: FieldRef<"Product", 'String'>
-    readonly price: FieldRef<"Product", 'Float'>
+    readonly weightPerUnit: FieldRef<"Product", 'Float'>
+    readonly pricePerUnit: FieldRef<"Product", 'Float'>
     readonly createdAt: FieldRef<"Product", 'DateTime'>
   }
     
@@ -4140,154 +4180,200 @@ export namespace Prisma {
   }
 
   export type TransactionAvgAggregateOutputType = {
+    totalWeight: number | null
     totalAmount: number | null
     subtotal: number | null
-    discount: number | null
-    weight: number | null
+    totalDiscount: number | null
     transportCost: number | null
     labourCost: number | null
-    commission: number | null
+    commissionPercentage: number | null
+    commissionAmount: number | null
     otherCost: number | null
     additions: number | null
+    finalCost: number | null
+    amountPaid: number | null
+    dueAmount: number | null
   }
 
   export type TransactionSumAggregateOutputType = {
+    totalWeight: number | null
     totalAmount: number | null
     subtotal: number | null
-    discount: number | null
-    weight: number | null
+    totalDiscount: number | null
     transportCost: number | null
     labourCost: number | null
-    commission: number | null
+    commissionPercentage: number | null
+    commissionAmount: number | null
     otherCost: number | null
     additions: number | null
+    finalCost: number | null
+    amountPaid: number | null
+    dueAmount: number | null
   }
 
   export type TransactionMinAggregateOutputType = {
     id: string | null
     customerId: string | null
+    totalWeight: number | null
     totalAmount: number | null
     subtotal: number | null
-    discount: number | null
-    weight: number | null
+    totalDiscount: number | null
     transportSource: string | null
     transportDestination: string | null
     transportCost: number | null
     labourCost: number | null
-    commission: number | null
+    commissionPercentage: number | null
+    commissionAmount: number | null
     otherCost: number | null
     additions: number | null
+    finalCost: number | null
+    amountPaid: number | null
+    dueAmount: number | null
+    type: string | null
     date: Date | null
   }
 
   export type TransactionMaxAggregateOutputType = {
     id: string | null
     customerId: string | null
+    totalWeight: number | null
     totalAmount: number | null
     subtotal: number | null
-    discount: number | null
-    weight: number | null
+    totalDiscount: number | null
     transportSource: string | null
     transportDestination: string | null
     transportCost: number | null
     labourCost: number | null
-    commission: number | null
+    commissionPercentage: number | null
+    commissionAmount: number | null
     otherCost: number | null
     additions: number | null
+    finalCost: number | null
+    amountPaid: number | null
+    dueAmount: number | null
+    type: string | null
     date: Date | null
   }
 
   export type TransactionCountAggregateOutputType = {
     id: number
     customerId: number
+    totalWeight: number
     totalAmount: number
     subtotal: number
-    discount: number
-    weight: number
+    totalDiscount: number
     transportSource: number
     transportDestination: number
     transportCost: number
     labourCost: number
-    commission: number
+    commissionPercentage: number
+    commissionAmount: number
     otherCost: number
     additions: number
+    finalCost: number
+    amountPaid: number
+    dueAmount: number
+    type: number
     date: number
     _all: number
   }
 
 
   export type TransactionAvgAggregateInputType = {
+    totalWeight?: true
     totalAmount?: true
     subtotal?: true
-    discount?: true
-    weight?: true
+    totalDiscount?: true
     transportCost?: true
     labourCost?: true
-    commission?: true
+    commissionPercentage?: true
+    commissionAmount?: true
     otherCost?: true
     additions?: true
+    finalCost?: true
+    amountPaid?: true
+    dueAmount?: true
   }
 
   export type TransactionSumAggregateInputType = {
+    totalWeight?: true
     totalAmount?: true
     subtotal?: true
-    discount?: true
-    weight?: true
+    totalDiscount?: true
     transportCost?: true
     labourCost?: true
-    commission?: true
+    commissionPercentage?: true
+    commissionAmount?: true
     otherCost?: true
     additions?: true
+    finalCost?: true
+    amountPaid?: true
+    dueAmount?: true
   }
 
   export type TransactionMinAggregateInputType = {
     id?: true
     customerId?: true
+    totalWeight?: true
     totalAmount?: true
     subtotal?: true
-    discount?: true
-    weight?: true
+    totalDiscount?: true
     transportSource?: true
     transportDestination?: true
     transportCost?: true
     labourCost?: true
-    commission?: true
+    commissionPercentage?: true
+    commissionAmount?: true
     otherCost?: true
     additions?: true
+    finalCost?: true
+    amountPaid?: true
+    dueAmount?: true
+    type?: true
     date?: true
   }
 
   export type TransactionMaxAggregateInputType = {
     id?: true
     customerId?: true
+    totalWeight?: true
     totalAmount?: true
     subtotal?: true
-    discount?: true
-    weight?: true
+    totalDiscount?: true
     transportSource?: true
     transportDestination?: true
     transportCost?: true
     labourCost?: true
-    commission?: true
+    commissionPercentage?: true
+    commissionAmount?: true
     otherCost?: true
     additions?: true
+    finalCost?: true
+    amountPaid?: true
+    dueAmount?: true
+    type?: true
     date?: true
   }
 
   export type TransactionCountAggregateInputType = {
     id?: true
     customerId?: true
+    totalWeight?: true
     totalAmount?: true
     subtotal?: true
-    discount?: true
-    weight?: true
+    totalDiscount?: true
     transportSource?: true
     transportDestination?: true
     transportCost?: true
     labourCost?: true
-    commission?: true
+    commissionPercentage?: true
+    commissionAmount?: true
     otherCost?: true
     additions?: true
+    finalCost?: true
+    amountPaid?: true
+    dueAmount?: true
+    type?: true
     date?: true
     _all?: true
   }
@@ -4381,17 +4467,22 @@ export namespace Prisma {
   export type TransactionGroupByOutputType = {
     id: string
     customerId: string
+    totalWeight: number | null
     totalAmount: number | null
     subtotal: number | null
-    discount: number | null
-    weight: number | null
+    totalDiscount: number | null
     transportSource: string | null
     transportDestination: string | null
     transportCost: number | null
     labourCost: number | null
-    commission: number | null
+    commissionPercentage: number | null
+    commissionAmount: number | null
     otherCost: number | null
     additions: number | null
+    finalCost: number | null
+    amountPaid: number | null
+    dueAmount: number | null
+    type: string
     date: Date
     _count: TransactionCountAggregateOutputType | null
     _avg: TransactionAvgAggregateOutputType | null
@@ -4417,17 +4508,22 @@ export namespace Prisma {
   export type TransactionSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
     id?: boolean
     customerId?: boolean
+    totalWeight?: boolean
     totalAmount?: boolean
     subtotal?: boolean
-    discount?: boolean
-    weight?: boolean
+    totalDiscount?: boolean
     transportSource?: boolean
     transportDestination?: boolean
     transportCost?: boolean
     labourCost?: boolean
-    commission?: boolean
+    commissionPercentage?: boolean
+    commissionAmount?: boolean
     otherCost?: boolean
     additions?: boolean
+    finalCost?: boolean
+    amountPaid?: boolean
+    dueAmount?: boolean
+    type?: boolean
     date?: boolean
     customer?: boolean | CustomerDefaultArgs<ExtArgs>
     items?: boolean | Transaction$itemsArgs<ExtArgs>
@@ -4437,17 +4533,22 @@ export namespace Prisma {
   export type TransactionSelectCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
     id?: boolean
     customerId?: boolean
+    totalWeight?: boolean
     totalAmount?: boolean
     subtotal?: boolean
-    discount?: boolean
-    weight?: boolean
+    totalDiscount?: boolean
     transportSource?: boolean
     transportDestination?: boolean
     transportCost?: boolean
     labourCost?: boolean
-    commission?: boolean
+    commissionPercentage?: boolean
+    commissionAmount?: boolean
     otherCost?: boolean
     additions?: boolean
+    finalCost?: boolean
+    amountPaid?: boolean
+    dueAmount?: boolean
+    type?: boolean
     date?: boolean
     customer?: boolean | CustomerDefaultArgs<ExtArgs>
   }, ExtArgs["result"]["transaction"]>
@@ -4455,17 +4556,22 @@ export namespace Prisma {
   export type TransactionSelectScalar = {
     id?: boolean
     customerId?: boolean
+    totalWeight?: boolean
     totalAmount?: boolean
     subtotal?: boolean
-    discount?: boolean
-    weight?: boolean
+    totalDiscount?: boolean
     transportSource?: boolean
     transportDestination?: boolean
     transportCost?: boolean
     labourCost?: boolean
-    commission?: boolean
+    commissionPercentage?: boolean
+    commissionAmount?: boolean
     otherCost?: boolean
     additions?: boolean
+    finalCost?: boolean
+    amountPaid?: boolean
+    dueAmount?: boolean
+    type?: boolean
     date?: boolean
   }
 
@@ -4487,17 +4593,22 @@ export namespace Prisma {
     scalars: $Extensions.GetPayloadResult<{
       id: string
       customerId: string
+      totalWeight: number | null
       totalAmount: number | null
       subtotal: number | null
-      discount: number | null
-      weight: number | null
+      totalDiscount: number | null
       transportSource: string | null
       transportDestination: string | null
       transportCost: number | null
       labourCost: number | null
-      commission: number | null
+      commissionPercentage: number | null
+      commissionAmount: number | null
       otherCost: number | null
       additions: number | null
+      finalCost: number | null
+      amountPaid: number | null
+      dueAmount: number | null
+      type: string
       date: Date
     }, ExtArgs["result"]["transaction"]>
     composites: {}
@@ -4896,17 +5007,22 @@ export namespace Prisma {
   interface TransactionFieldRefs {
     readonly id: FieldRef<"Transaction", 'String'>
     readonly customerId: FieldRef<"Transaction", 'String'>
+    readonly totalWeight: FieldRef<"Transaction", 'Float'>
     readonly totalAmount: FieldRef<"Transaction", 'Float'>
     readonly subtotal: FieldRef<"Transaction", 'Float'>
-    readonly discount: FieldRef<"Transaction", 'Float'>
-    readonly weight: FieldRef<"Transaction", 'Float'>
+    readonly totalDiscount: FieldRef<"Transaction", 'Float'>
     readonly transportSource: FieldRef<"Transaction", 'String'>
     readonly transportDestination: FieldRef<"Transaction", 'String'>
     readonly transportCost: FieldRef<"Transaction", 'Float'>
     readonly labourCost: FieldRef<"Transaction", 'Float'>
-    readonly commission: FieldRef<"Transaction", 'Float'>
+    readonly commissionPercentage: FieldRef<"Transaction", 'Float'>
+    readonly commissionAmount: FieldRef<"Transaction", 'Float'>
     readonly otherCost: FieldRef<"Transaction", 'Float'>
     readonly additions: FieldRef<"Transaction", 'Float'>
+    readonly finalCost: FieldRef<"Transaction", 'Float'>
+    readonly amountPaid: FieldRef<"Transaction", 'Float'>
+    readonly dueAmount: FieldRef<"Transaction", 'Float'>
+    readonly type: FieldRef<"Transaction", 'String'>
     readonly date: FieldRef<"Transaction", 'DateTime'>
   }
     
@@ -5272,14 +5388,16 @@ export namespace Prisma {
 
   export type TransactionItemAvgAggregateOutputType = {
     quantity: number | null
+    weight: number | null
     rate: number | null
-    perProductDiscount: number | null
+    discount: number | null
   }
 
   export type TransactionItemSumAggregateOutputType = {
     quantity: number | null
+    weight: number | null
     rate: number | null
-    perProductDiscount: number | null
+    discount: number | null
   }
 
   export type TransactionItemMinAggregateOutputType = {
@@ -5287,8 +5405,9 @@ export namespace Prisma {
     transactionId: string | null
     productId: string | null
     quantity: number | null
+    weight: number | null
     rate: number | null
-    perProductDiscount: number | null
+    discount: number | null
   }
 
   export type TransactionItemMaxAggregateOutputType = {
@@ -5296,8 +5415,9 @@ export namespace Prisma {
     transactionId: string | null
     productId: string | null
     quantity: number | null
+    weight: number | null
     rate: number | null
-    perProductDiscount: number | null
+    discount: number | null
   }
 
   export type TransactionItemCountAggregateOutputType = {
@@ -5305,22 +5425,25 @@ export namespace Prisma {
     transactionId: number
     productId: number
     quantity: number
+    weight: number
     rate: number
-    perProductDiscount: number
+    discount: number
     _all: number
   }
 
 
   export type TransactionItemAvgAggregateInputType = {
     quantity?: true
+    weight?: true
     rate?: true
-    perProductDiscount?: true
+    discount?: true
   }
 
   export type TransactionItemSumAggregateInputType = {
     quantity?: true
+    weight?: true
     rate?: true
-    perProductDiscount?: true
+    discount?: true
   }
 
   export type TransactionItemMinAggregateInputType = {
@@ -5328,8 +5451,9 @@ export namespace Prisma {
     transactionId?: true
     productId?: true
     quantity?: true
+    weight?: true
     rate?: true
-    perProductDiscount?: true
+    discount?: true
   }
 
   export type TransactionItemMaxAggregateInputType = {
@@ -5337,8 +5461,9 @@ export namespace Prisma {
     transactionId?: true
     productId?: true
     quantity?: true
+    weight?: true
     rate?: true
-    perProductDiscount?: true
+    discount?: true
   }
 
   export type TransactionItemCountAggregateInputType = {
@@ -5346,8 +5471,9 @@ export namespace Prisma {
     transactionId?: true
     productId?: true
     quantity?: true
+    weight?: true
     rate?: true
-    perProductDiscount?: true
+    discount?: true
     _all?: true
   }
 
@@ -5442,8 +5568,9 @@ export namespace Prisma {
     transactionId: string
     productId: string
     quantity: number | null
+    weight: number | null
     rate: number | null
-    perProductDiscount: number | null
+    discount: number | null
     _count: TransactionItemCountAggregateOutputType | null
     _avg: TransactionItemAvgAggregateOutputType | null
     _sum: TransactionItemSumAggregateOutputType | null
@@ -5470,8 +5597,9 @@ export namespace Prisma {
     transactionId?: boolean
     productId?: boolean
     quantity?: boolean
+    weight?: boolean
     rate?: boolean
-    perProductDiscount?: boolean
+    discount?: boolean
     transaction?: boolean | TransactionDefaultArgs<ExtArgs>
     product?: boolean | ProductDefaultArgs<ExtArgs>
   }, ExtArgs["result"]["transactionItem"]>
@@ -5481,8 +5609,9 @@ export namespace Prisma {
     transactionId?: boolean
     productId?: boolean
     quantity?: boolean
+    weight?: boolean
     rate?: boolean
-    perProductDiscount?: boolean
+    discount?: boolean
     transaction?: boolean | TransactionDefaultArgs<ExtArgs>
     product?: boolean | ProductDefaultArgs<ExtArgs>
   }, ExtArgs["result"]["transactionItem"]>
@@ -5492,8 +5621,9 @@ export namespace Prisma {
     transactionId?: boolean
     productId?: boolean
     quantity?: boolean
+    weight?: boolean
     rate?: boolean
-    perProductDiscount?: boolean
+    discount?: boolean
   }
 
   export type TransactionItemInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
@@ -5516,8 +5646,9 @@ export namespace Prisma {
       transactionId: string
       productId: string
       quantity: number | null
+      weight: number | null
       rate: number | null
-      perProductDiscount: number | null
+      discount: number | null
     }, ExtArgs["result"]["transactionItem"]>
     composites: {}
   }
@@ -5917,8 +6048,9 @@ export namespace Prisma {
     readonly transactionId: FieldRef<"TransactionItem", 'String'>
     readonly productId: FieldRef<"TransactionItem", 'String'>
     readonly quantity: FieldRef<"TransactionItem", 'Float'>
+    readonly weight: FieldRef<"TransactionItem", 'Float'>
     readonly rate: FieldRef<"TransactionItem", 'Float'>
-    readonly perProductDiscount: FieldRef<"TransactionItem", 'Float'>
+    readonly discount: FieldRef<"TransactionItem", 'Float'>
   }
     
 
@@ -6272,8 +6404,10 @@ export namespace Prisma {
     id: 'id',
     name: 'name',
     phone: 'phone',
+    alternatePhone: 'alternatePhone',
     aadhaar: 'aadhaar',
     address: 'address',
+    notes: 'notes',
     balance: 'balance',
     createdAt: 'createdAt',
     updatedAt: 'updatedAt'
@@ -6287,7 +6421,8 @@ export namespace Prisma {
     sku: 'sku',
     name: 'name',
     category: 'category',
-    price: 'price',
+    weightPerUnit: 'weightPerUnit',
+    pricePerUnit: 'pricePerUnit',
     createdAt: 'createdAt'
   };
 
@@ -6297,17 +6432,22 @@ export namespace Prisma {
   export const TransactionScalarFieldEnum: {
     id: 'id',
     customerId: 'customerId',
+    totalWeight: 'totalWeight',
     totalAmount: 'totalAmount',
     subtotal: 'subtotal',
-    discount: 'discount',
-    weight: 'weight',
+    totalDiscount: 'totalDiscount',
     transportSource: 'transportSource',
     transportDestination: 'transportDestination',
     transportCost: 'transportCost',
     labourCost: 'labourCost',
-    commission: 'commission',
+    commissionPercentage: 'commissionPercentage',
+    commissionAmount: 'commissionAmount',
     otherCost: 'otherCost',
     additions: 'additions',
+    finalCost: 'finalCost',
+    amountPaid: 'amountPaid',
+    dueAmount: 'dueAmount',
+    type: 'type',
     date: 'date'
   };
 
@@ -6319,8 +6459,9 @@ export namespace Prisma {
     transactionId: 'transactionId',
     productId: 'productId',
     quantity: 'quantity',
+    weight: 'weight',
     rate: 'rate',
-    perProductDiscount: 'perProductDiscount'
+    discount: 'discount'
   };
 
   export type TransactionItemScalarFieldEnum = (typeof TransactionItemScalarFieldEnum)[keyof typeof TransactionItemScalarFieldEnum]
@@ -6422,8 +6563,10 @@ export namespace Prisma {
     id?: StringFilter<"Customer"> | string
     name?: StringFilter<"Customer"> | string
     phone?: StringFilter<"Customer"> | string
+    alternatePhone?: StringNullableFilter<"Customer"> | string | null
     aadhaar?: StringNullableFilter<"Customer"> | string | null
     address?: StringNullableFilter<"Customer"> | string | null
+    notes?: StringNullableFilter<"Customer"> | string | null
     balance?: FloatFilter<"Customer"> | number
     createdAt?: DateTimeFilter<"Customer"> | Date | string
     updatedAt?: DateTimeFilter<"Customer"> | Date | string
@@ -6434,8 +6577,10 @@ export namespace Prisma {
     id?: SortOrder
     name?: SortOrder
     phone?: SortOrder
+    alternatePhone?: SortOrderInput | SortOrder
     aadhaar?: SortOrderInput | SortOrder
     address?: SortOrderInput | SortOrder
+    notes?: SortOrderInput | SortOrder
     balance?: SortOrder
     createdAt?: SortOrder
     updatedAt?: SortOrder
@@ -6449,8 +6594,10 @@ export namespace Prisma {
     NOT?: CustomerWhereInput | CustomerWhereInput[]
     name?: StringFilter<"Customer"> | string
     phone?: StringFilter<"Customer"> | string
+    alternatePhone?: StringNullableFilter<"Customer"> | string | null
     aadhaar?: StringNullableFilter<"Customer"> | string | null
     address?: StringNullableFilter<"Customer"> | string | null
+    notes?: StringNullableFilter<"Customer"> | string | null
     balance?: FloatFilter<"Customer"> | number
     createdAt?: DateTimeFilter<"Customer"> | Date | string
     updatedAt?: DateTimeFilter<"Customer"> | Date | string
@@ -6461,8 +6608,10 @@ export namespace Prisma {
     id?: SortOrder
     name?: SortOrder
     phone?: SortOrder
+    alternatePhone?: SortOrderInput | SortOrder
     aadhaar?: SortOrderInput | SortOrder
     address?: SortOrderInput | SortOrder
+    notes?: SortOrderInput | SortOrder
     balance?: SortOrder
     createdAt?: SortOrder
     updatedAt?: SortOrder
@@ -6480,8 +6629,10 @@ export namespace Prisma {
     id?: StringWithAggregatesFilter<"Customer"> | string
     name?: StringWithAggregatesFilter<"Customer"> | string
     phone?: StringWithAggregatesFilter<"Customer"> | string
+    alternatePhone?: StringNullableWithAggregatesFilter<"Customer"> | string | null
     aadhaar?: StringNullableWithAggregatesFilter<"Customer"> | string | null
     address?: StringNullableWithAggregatesFilter<"Customer"> | string | null
+    notes?: StringNullableWithAggregatesFilter<"Customer"> | string | null
     balance?: FloatWithAggregatesFilter<"Customer"> | number
     createdAt?: DateTimeWithAggregatesFilter<"Customer"> | Date | string
     updatedAt?: DateTimeWithAggregatesFilter<"Customer"> | Date | string
@@ -6495,7 +6646,8 @@ export namespace Prisma {
     sku?: StringFilter<"Product"> | string
     name?: StringFilter<"Product"> | string
     category?: StringNullableFilter<"Product"> | string | null
-    price?: FloatNullableFilter<"Product"> | number | null
+    weightPerUnit?: FloatNullableFilter<"Product"> | number | null
+    pricePerUnit?: FloatNullableFilter<"Product"> | number | null
     createdAt?: DateTimeFilter<"Product"> | Date | string
     transactionItems?: TransactionItemListRelationFilter
   }
@@ -6505,7 +6657,8 @@ export namespace Prisma {
     sku?: SortOrder
     name?: SortOrder
     category?: SortOrderInput | SortOrder
-    price?: SortOrderInput | SortOrder
+    weightPerUnit?: SortOrderInput | SortOrder
+    pricePerUnit?: SortOrderInput | SortOrder
     createdAt?: SortOrder
     transactionItems?: TransactionItemOrderByRelationAggregateInput
   }
@@ -6518,7 +6671,8 @@ export namespace Prisma {
     NOT?: ProductWhereInput | ProductWhereInput[]
     name?: StringFilter<"Product"> | string
     category?: StringNullableFilter<"Product"> | string | null
-    price?: FloatNullableFilter<"Product"> | number | null
+    weightPerUnit?: FloatNullableFilter<"Product"> | number | null
+    pricePerUnit?: FloatNullableFilter<"Product"> | number | null
     createdAt?: DateTimeFilter<"Product"> | Date | string
     transactionItems?: TransactionItemListRelationFilter
   }, "id" | "sku">
@@ -6528,7 +6682,8 @@ export namespace Prisma {
     sku?: SortOrder
     name?: SortOrder
     category?: SortOrderInput | SortOrder
-    price?: SortOrderInput | SortOrder
+    weightPerUnit?: SortOrderInput | SortOrder
+    pricePerUnit?: SortOrderInput | SortOrder
     createdAt?: SortOrder
     _count?: ProductCountOrderByAggregateInput
     _avg?: ProductAvgOrderByAggregateInput
@@ -6545,7 +6700,8 @@ export namespace Prisma {
     sku?: StringWithAggregatesFilter<"Product"> | string
     name?: StringWithAggregatesFilter<"Product"> | string
     category?: StringNullableWithAggregatesFilter<"Product"> | string | null
-    price?: FloatNullableWithAggregatesFilter<"Product"> | number | null
+    weightPerUnit?: FloatNullableWithAggregatesFilter<"Product"> | number | null
+    pricePerUnit?: FloatNullableWithAggregatesFilter<"Product"> | number | null
     createdAt?: DateTimeWithAggregatesFilter<"Product"> | Date | string
   }
 
@@ -6555,17 +6711,22 @@ export namespace Prisma {
     NOT?: TransactionWhereInput | TransactionWhereInput[]
     id?: StringFilter<"Transaction"> | string
     customerId?: StringFilter<"Transaction"> | string
+    totalWeight?: FloatNullableFilter<"Transaction"> | number | null
     totalAmount?: FloatNullableFilter<"Transaction"> | number | null
     subtotal?: FloatNullableFilter<"Transaction"> | number | null
-    discount?: FloatNullableFilter<"Transaction"> | number | null
-    weight?: FloatNullableFilter<"Transaction"> | number | null
+    totalDiscount?: FloatNullableFilter<"Transaction"> | number | null
     transportSource?: StringNullableFilter<"Transaction"> | string | null
     transportDestination?: StringNullableFilter<"Transaction"> | string | null
     transportCost?: FloatNullableFilter<"Transaction"> | number | null
     labourCost?: FloatNullableFilter<"Transaction"> | number | null
-    commission?: FloatNullableFilter<"Transaction"> | number | null
+    commissionPercentage?: FloatNullableFilter<"Transaction"> | number | null
+    commissionAmount?: FloatNullableFilter<"Transaction"> | number | null
     otherCost?: FloatNullableFilter<"Transaction"> | number | null
     additions?: FloatNullableFilter<"Transaction"> | number | null
+    finalCost?: FloatNullableFilter<"Transaction"> | number | null
+    amountPaid?: FloatNullableFilter<"Transaction"> | number | null
+    dueAmount?: FloatNullableFilter<"Transaction"> | number | null
+    type?: StringFilter<"Transaction"> | string
     date?: DateTimeFilter<"Transaction"> | Date | string
     customer?: XOR<CustomerRelationFilter, CustomerWhereInput>
     items?: TransactionItemListRelationFilter
@@ -6574,17 +6735,22 @@ export namespace Prisma {
   export type TransactionOrderByWithRelationInput = {
     id?: SortOrder
     customerId?: SortOrder
+    totalWeight?: SortOrderInput | SortOrder
     totalAmount?: SortOrderInput | SortOrder
     subtotal?: SortOrderInput | SortOrder
-    discount?: SortOrderInput | SortOrder
-    weight?: SortOrderInput | SortOrder
+    totalDiscount?: SortOrderInput | SortOrder
     transportSource?: SortOrderInput | SortOrder
     transportDestination?: SortOrderInput | SortOrder
     transportCost?: SortOrderInput | SortOrder
     labourCost?: SortOrderInput | SortOrder
-    commission?: SortOrderInput | SortOrder
+    commissionPercentage?: SortOrderInput | SortOrder
+    commissionAmount?: SortOrderInput | SortOrder
     otherCost?: SortOrderInput | SortOrder
     additions?: SortOrderInput | SortOrder
+    finalCost?: SortOrderInput | SortOrder
+    amountPaid?: SortOrderInput | SortOrder
+    dueAmount?: SortOrderInput | SortOrder
+    type?: SortOrder
     date?: SortOrder
     customer?: CustomerOrderByWithRelationInput
     items?: TransactionItemOrderByRelationAggregateInput
@@ -6596,17 +6762,22 @@ export namespace Prisma {
     OR?: TransactionWhereInput[]
     NOT?: TransactionWhereInput | TransactionWhereInput[]
     customerId?: StringFilter<"Transaction"> | string
+    totalWeight?: FloatNullableFilter<"Transaction"> | number | null
     totalAmount?: FloatNullableFilter<"Transaction"> | number | null
     subtotal?: FloatNullableFilter<"Transaction"> | number | null
-    discount?: FloatNullableFilter<"Transaction"> | number | null
-    weight?: FloatNullableFilter<"Transaction"> | number | null
+    totalDiscount?: FloatNullableFilter<"Transaction"> | number | null
     transportSource?: StringNullableFilter<"Transaction"> | string | null
     transportDestination?: StringNullableFilter<"Transaction"> | string | null
     transportCost?: FloatNullableFilter<"Transaction"> | number | null
     labourCost?: FloatNullableFilter<"Transaction"> | number | null
-    commission?: FloatNullableFilter<"Transaction"> | number | null
+    commissionPercentage?: FloatNullableFilter<"Transaction"> | number | null
+    commissionAmount?: FloatNullableFilter<"Transaction"> | number | null
     otherCost?: FloatNullableFilter<"Transaction"> | number | null
     additions?: FloatNullableFilter<"Transaction"> | number | null
+    finalCost?: FloatNullableFilter<"Transaction"> | number | null
+    amountPaid?: FloatNullableFilter<"Transaction"> | number | null
+    dueAmount?: FloatNullableFilter<"Transaction"> | number | null
+    type?: StringFilter<"Transaction"> | string
     date?: DateTimeFilter<"Transaction"> | Date | string
     customer?: XOR<CustomerRelationFilter, CustomerWhereInput>
     items?: TransactionItemListRelationFilter
@@ -6615,17 +6786,22 @@ export namespace Prisma {
   export type TransactionOrderByWithAggregationInput = {
     id?: SortOrder
     customerId?: SortOrder
+    totalWeight?: SortOrderInput | SortOrder
     totalAmount?: SortOrderInput | SortOrder
     subtotal?: SortOrderInput | SortOrder
-    discount?: SortOrderInput | SortOrder
-    weight?: SortOrderInput | SortOrder
+    totalDiscount?: SortOrderInput | SortOrder
     transportSource?: SortOrderInput | SortOrder
     transportDestination?: SortOrderInput | SortOrder
     transportCost?: SortOrderInput | SortOrder
     labourCost?: SortOrderInput | SortOrder
-    commission?: SortOrderInput | SortOrder
+    commissionPercentage?: SortOrderInput | SortOrder
+    commissionAmount?: SortOrderInput | SortOrder
     otherCost?: SortOrderInput | SortOrder
     additions?: SortOrderInput | SortOrder
+    finalCost?: SortOrderInput | SortOrder
+    amountPaid?: SortOrderInput | SortOrder
+    dueAmount?: SortOrderInput | SortOrder
+    type?: SortOrder
     date?: SortOrder
     _count?: TransactionCountOrderByAggregateInput
     _avg?: TransactionAvgOrderByAggregateInput
@@ -6640,17 +6816,22 @@ export namespace Prisma {
     NOT?: TransactionScalarWhereWithAggregatesInput | TransactionScalarWhereWithAggregatesInput[]
     id?: StringWithAggregatesFilter<"Transaction"> | string
     customerId?: StringWithAggregatesFilter<"Transaction"> | string
+    totalWeight?: FloatNullableWithAggregatesFilter<"Transaction"> | number | null
     totalAmount?: FloatNullableWithAggregatesFilter<"Transaction"> | number | null
     subtotal?: FloatNullableWithAggregatesFilter<"Transaction"> | number | null
-    discount?: FloatNullableWithAggregatesFilter<"Transaction"> | number | null
-    weight?: FloatNullableWithAggregatesFilter<"Transaction"> | number | null
+    totalDiscount?: FloatNullableWithAggregatesFilter<"Transaction"> | number | null
     transportSource?: StringNullableWithAggregatesFilter<"Transaction"> | string | null
     transportDestination?: StringNullableWithAggregatesFilter<"Transaction"> | string | null
     transportCost?: FloatNullableWithAggregatesFilter<"Transaction"> | number | null
     labourCost?: FloatNullableWithAggregatesFilter<"Transaction"> | number | null
-    commission?: FloatNullableWithAggregatesFilter<"Transaction"> | number | null
+    commissionPercentage?: FloatNullableWithAggregatesFilter<"Transaction"> | number | null
+    commissionAmount?: FloatNullableWithAggregatesFilter<"Transaction"> | number | null
     otherCost?: FloatNullableWithAggregatesFilter<"Transaction"> | number | null
     additions?: FloatNullableWithAggregatesFilter<"Transaction"> | number | null
+    finalCost?: FloatNullableWithAggregatesFilter<"Transaction"> | number | null
+    amountPaid?: FloatNullableWithAggregatesFilter<"Transaction"> | number | null
+    dueAmount?: FloatNullableWithAggregatesFilter<"Transaction"> | number | null
+    type?: StringWithAggregatesFilter<"Transaction"> | string
     date?: DateTimeWithAggregatesFilter<"Transaction"> | Date | string
   }
 
@@ -6662,8 +6843,9 @@ export namespace Prisma {
     transactionId?: StringFilter<"TransactionItem"> | string
     productId?: StringFilter<"TransactionItem"> | string
     quantity?: FloatNullableFilter<"TransactionItem"> | number | null
+    weight?: FloatNullableFilter<"TransactionItem"> | number | null
     rate?: FloatNullableFilter<"TransactionItem"> | number | null
-    perProductDiscount?: FloatNullableFilter<"TransactionItem"> | number | null
+    discount?: FloatNullableFilter<"TransactionItem"> | number | null
     transaction?: XOR<TransactionRelationFilter, TransactionWhereInput>
     product?: XOR<ProductRelationFilter, ProductWhereInput>
   }
@@ -6673,8 +6855,9 @@ export namespace Prisma {
     transactionId?: SortOrder
     productId?: SortOrder
     quantity?: SortOrderInput | SortOrder
+    weight?: SortOrderInput | SortOrder
     rate?: SortOrderInput | SortOrder
-    perProductDiscount?: SortOrderInput | SortOrder
+    discount?: SortOrderInput | SortOrder
     transaction?: TransactionOrderByWithRelationInput
     product?: ProductOrderByWithRelationInput
   }
@@ -6687,8 +6870,9 @@ export namespace Prisma {
     transactionId?: StringFilter<"TransactionItem"> | string
     productId?: StringFilter<"TransactionItem"> | string
     quantity?: FloatNullableFilter<"TransactionItem"> | number | null
+    weight?: FloatNullableFilter<"TransactionItem"> | number | null
     rate?: FloatNullableFilter<"TransactionItem"> | number | null
-    perProductDiscount?: FloatNullableFilter<"TransactionItem"> | number | null
+    discount?: FloatNullableFilter<"TransactionItem"> | number | null
     transaction?: XOR<TransactionRelationFilter, TransactionWhereInput>
     product?: XOR<ProductRelationFilter, ProductWhereInput>
   }, "id">
@@ -6698,8 +6882,9 @@ export namespace Prisma {
     transactionId?: SortOrder
     productId?: SortOrder
     quantity?: SortOrderInput | SortOrder
+    weight?: SortOrderInput | SortOrder
     rate?: SortOrderInput | SortOrder
-    perProductDiscount?: SortOrderInput | SortOrder
+    discount?: SortOrderInput | SortOrder
     _count?: TransactionItemCountOrderByAggregateInput
     _avg?: TransactionItemAvgOrderByAggregateInput
     _max?: TransactionItemMaxOrderByAggregateInput
@@ -6715,8 +6900,9 @@ export namespace Prisma {
     transactionId?: StringWithAggregatesFilter<"TransactionItem"> | string
     productId?: StringWithAggregatesFilter<"TransactionItem"> | string
     quantity?: FloatNullableWithAggregatesFilter<"TransactionItem"> | number | null
+    weight?: FloatNullableWithAggregatesFilter<"TransactionItem"> | number | null
     rate?: FloatNullableWithAggregatesFilter<"TransactionItem"> | number | null
-    perProductDiscount?: FloatNullableWithAggregatesFilter<"TransactionItem"> | number | null
+    discount?: FloatNullableWithAggregatesFilter<"TransactionItem"> | number | null
   }
 
   export type SettingCreateInput = {
@@ -6758,8 +6944,10 @@ export namespace Prisma {
     id?: string
     name: string
     phone: string
+    alternatePhone?: string | null
     aadhaar?: string | null
     address?: string | null
+    notes?: string | null
     balance?: number
     createdAt?: Date | string
     updatedAt?: Date | string
@@ -6770,8 +6958,10 @@ export namespace Prisma {
     id?: string
     name: string
     phone: string
+    alternatePhone?: string | null
     aadhaar?: string | null
     address?: string | null
+    notes?: string | null
     balance?: number
     createdAt?: Date | string
     updatedAt?: Date | string
@@ -6782,8 +6972,10 @@ export namespace Prisma {
     id?: StringFieldUpdateOperationsInput | string
     name?: StringFieldUpdateOperationsInput | string
     phone?: StringFieldUpdateOperationsInput | string
+    alternatePhone?: NullableStringFieldUpdateOperationsInput | string | null
     aadhaar?: NullableStringFieldUpdateOperationsInput | string | null
     address?: NullableStringFieldUpdateOperationsInput | string | null
+    notes?: NullableStringFieldUpdateOperationsInput | string | null
     balance?: FloatFieldUpdateOperationsInput | number
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
@@ -6794,8 +6986,10 @@ export namespace Prisma {
     id?: StringFieldUpdateOperationsInput | string
     name?: StringFieldUpdateOperationsInput | string
     phone?: StringFieldUpdateOperationsInput | string
+    alternatePhone?: NullableStringFieldUpdateOperationsInput | string | null
     aadhaar?: NullableStringFieldUpdateOperationsInput | string | null
     address?: NullableStringFieldUpdateOperationsInput | string | null
+    notes?: NullableStringFieldUpdateOperationsInput | string | null
     balance?: FloatFieldUpdateOperationsInput | number
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
@@ -6806,8 +7000,10 @@ export namespace Prisma {
     id?: string
     name: string
     phone: string
+    alternatePhone?: string | null
     aadhaar?: string | null
     address?: string | null
+    notes?: string | null
     balance?: number
     createdAt?: Date | string
     updatedAt?: Date | string
@@ -6817,8 +7013,10 @@ export namespace Prisma {
     id?: StringFieldUpdateOperationsInput | string
     name?: StringFieldUpdateOperationsInput | string
     phone?: StringFieldUpdateOperationsInput | string
+    alternatePhone?: NullableStringFieldUpdateOperationsInput | string | null
     aadhaar?: NullableStringFieldUpdateOperationsInput | string | null
     address?: NullableStringFieldUpdateOperationsInput | string | null
+    notes?: NullableStringFieldUpdateOperationsInput | string | null
     balance?: FloatFieldUpdateOperationsInput | number
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
@@ -6828,8 +7026,10 @@ export namespace Prisma {
     id?: StringFieldUpdateOperationsInput | string
     name?: StringFieldUpdateOperationsInput | string
     phone?: StringFieldUpdateOperationsInput | string
+    alternatePhone?: NullableStringFieldUpdateOperationsInput | string | null
     aadhaar?: NullableStringFieldUpdateOperationsInput | string | null
     address?: NullableStringFieldUpdateOperationsInput | string | null
+    notes?: NullableStringFieldUpdateOperationsInput | string | null
     balance?: FloatFieldUpdateOperationsInput | number
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
@@ -6840,7 +7040,8 @@ export namespace Prisma {
     sku: string
     name: string
     category?: string | null
-    price?: number | null
+    weightPerUnit?: number | null
+    pricePerUnit?: number | null
     createdAt?: Date | string
     transactionItems?: TransactionItemCreateNestedManyWithoutProductInput
   }
@@ -6850,7 +7051,8 @@ export namespace Prisma {
     sku: string
     name: string
     category?: string | null
-    price?: number | null
+    weightPerUnit?: number | null
+    pricePerUnit?: number | null
     createdAt?: Date | string
     transactionItems?: TransactionItemUncheckedCreateNestedManyWithoutProductInput
   }
@@ -6860,7 +7062,8 @@ export namespace Prisma {
     sku?: StringFieldUpdateOperationsInput | string
     name?: StringFieldUpdateOperationsInput | string
     category?: NullableStringFieldUpdateOperationsInput | string | null
-    price?: NullableFloatFieldUpdateOperationsInput | number | null
+    weightPerUnit?: NullableFloatFieldUpdateOperationsInput | number | null
+    pricePerUnit?: NullableFloatFieldUpdateOperationsInput | number | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     transactionItems?: TransactionItemUpdateManyWithoutProductNestedInput
   }
@@ -6870,7 +7073,8 @@ export namespace Prisma {
     sku?: StringFieldUpdateOperationsInput | string
     name?: StringFieldUpdateOperationsInput | string
     category?: NullableStringFieldUpdateOperationsInput | string | null
-    price?: NullableFloatFieldUpdateOperationsInput | number | null
+    weightPerUnit?: NullableFloatFieldUpdateOperationsInput | number | null
+    pricePerUnit?: NullableFloatFieldUpdateOperationsInput | number | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     transactionItems?: TransactionItemUncheckedUpdateManyWithoutProductNestedInput
   }
@@ -6880,7 +7084,8 @@ export namespace Prisma {
     sku: string
     name: string
     category?: string | null
-    price?: number | null
+    weightPerUnit?: number | null
+    pricePerUnit?: number | null
     createdAt?: Date | string
   }
 
@@ -6889,7 +7094,8 @@ export namespace Prisma {
     sku?: StringFieldUpdateOperationsInput | string
     name?: StringFieldUpdateOperationsInput | string
     category?: NullableStringFieldUpdateOperationsInput | string | null
-    price?: NullableFloatFieldUpdateOperationsInput | number | null
+    weightPerUnit?: NullableFloatFieldUpdateOperationsInput | number | null
+    pricePerUnit?: NullableFloatFieldUpdateOperationsInput | number | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
 
@@ -6898,23 +7104,29 @@ export namespace Prisma {
     sku?: StringFieldUpdateOperationsInput | string
     name?: StringFieldUpdateOperationsInput | string
     category?: NullableStringFieldUpdateOperationsInput | string | null
-    price?: NullableFloatFieldUpdateOperationsInput | number | null
+    weightPerUnit?: NullableFloatFieldUpdateOperationsInput | number | null
+    pricePerUnit?: NullableFloatFieldUpdateOperationsInput | number | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
 
   export type TransactionCreateInput = {
     id?: string
+    totalWeight?: number | null
     totalAmount?: number | null
     subtotal?: number | null
-    discount?: number | null
-    weight?: number | null
+    totalDiscount?: number | null
     transportSource?: string | null
     transportDestination?: string | null
     transportCost?: number | null
     labourCost?: number | null
-    commission?: number | null
+    commissionPercentage?: number | null
+    commissionAmount?: number | null
     otherCost?: number | null
     additions?: number | null
+    finalCost?: number | null
+    amountPaid?: number | null
+    dueAmount?: number | null
+    type?: string
     date?: Date | string
     customer: CustomerCreateNestedOneWithoutTransactionsInput
     items?: TransactionItemCreateNestedManyWithoutTransactionInput
@@ -6923,34 +7135,44 @@ export namespace Prisma {
   export type TransactionUncheckedCreateInput = {
     id?: string
     customerId: string
+    totalWeight?: number | null
     totalAmount?: number | null
     subtotal?: number | null
-    discount?: number | null
-    weight?: number | null
+    totalDiscount?: number | null
     transportSource?: string | null
     transportDestination?: string | null
     transportCost?: number | null
     labourCost?: number | null
-    commission?: number | null
+    commissionPercentage?: number | null
+    commissionAmount?: number | null
     otherCost?: number | null
     additions?: number | null
+    finalCost?: number | null
+    amountPaid?: number | null
+    dueAmount?: number | null
+    type?: string
     date?: Date | string
     items?: TransactionItemUncheckedCreateNestedManyWithoutTransactionInput
   }
 
   export type TransactionUpdateInput = {
     id?: StringFieldUpdateOperationsInput | string
+    totalWeight?: NullableFloatFieldUpdateOperationsInput | number | null
     totalAmount?: NullableFloatFieldUpdateOperationsInput | number | null
     subtotal?: NullableFloatFieldUpdateOperationsInput | number | null
-    discount?: NullableFloatFieldUpdateOperationsInput | number | null
-    weight?: NullableFloatFieldUpdateOperationsInput | number | null
+    totalDiscount?: NullableFloatFieldUpdateOperationsInput | number | null
     transportSource?: NullableStringFieldUpdateOperationsInput | string | null
     transportDestination?: NullableStringFieldUpdateOperationsInput | string | null
     transportCost?: NullableFloatFieldUpdateOperationsInput | number | null
     labourCost?: NullableFloatFieldUpdateOperationsInput | number | null
-    commission?: NullableFloatFieldUpdateOperationsInput | number | null
+    commissionPercentage?: NullableFloatFieldUpdateOperationsInput | number | null
+    commissionAmount?: NullableFloatFieldUpdateOperationsInput | number | null
     otherCost?: NullableFloatFieldUpdateOperationsInput | number | null
     additions?: NullableFloatFieldUpdateOperationsInput | number | null
+    finalCost?: NullableFloatFieldUpdateOperationsInput | number | null
+    amountPaid?: NullableFloatFieldUpdateOperationsInput | number | null
+    dueAmount?: NullableFloatFieldUpdateOperationsInput | number | null
+    type?: StringFieldUpdateOperationsInput | string
     date?: DateTimeFieldUpdateOperationsInput | Date | string
     customer?: CustomerUpdateOneRequiredWithoutTransactionsNestedInput
     items?: TransactionItemUpdateManyWithoutTransactionNestedInput
@@ -6959,17 +7181,22 @@ export namespace Prisma {
   export type TransactionUncheckedUpdateInput = {
     id?: StringFieldUpdateOperationsInput | string
     customerId?: StringFieldUpdateOperationsInput | string
+    totalWeight?: NullableFloatFieldUpdateOperationsInput | number | null
     totalAmount?: NullableFloatFieldUpdateOperationsInput | number | null
     subtotal?: NullableFloatFieldUpdateOperationsInput | number | null
-    discount?: NullableFloatFieldUpdateOperationsInput | number | null
-    weight?: NullableFloatFieldUpdateOperationsInput | number | null
+    totalDiscount?: NullableFloatFieldUpdateOperationsInput | number | null
     transportSource?: NullableStringFieldUpdateOperationsInput | string | null
     transportDestination?: NullableStringFieldUpdateOperationsInput | string | null
     transportCost?: NullableFloatFieldUpdateOperationsInput | number | null
     labourCost?: NullableFloatFieldUpdateOperationsInput | number | null
-    commission?: NullableFloatFieldUpdateOperationsInput | number | null
+    commissionPercentage?: NullableFloatFieldUpdateOperationsInput | number | null
+    commissionAmount?: NullableFloatFieldUpdateOperationsInput | number | null
     otherCost?: NullableFloatFieldUpdateOperationsInput | number | null
     additions?: NullableFloatFieldUpdateOperationsInput | number | null
+    finalCost?: NullableFloatFieldUpdateOperationsInput | number | null
+    amountPaid?: NullableFloatFieldUpdateOperationsInput | number | null
+    dueAmount?: NullableFloatFieldUpdateOperationsInput | number | null
+    type?: StringFieldUpdateOperationsInput | string
     date?: DateTimeFieldUpdateOperationsInput | Date | string
     items?: TransactionItemUncheckedUpdateManyWithoutTransactionNestedInput
   }
@@ -6977,58 +7204,74 @@ export namespace Prisma {
   export type TransactionCreateManyInput = {
     id?: string
     customerId: string
+    totalWeight?: number | null
     totalAmount?: number | null
     subtotal?: number | null
-    discount?: number | null
-    weight?: number | null
+    totalDiscount?: number | null
     transportSource?: string | null
     transportDestination?: string | null
     transportCost?: number | null
     labourCost?: number | null
-    commission?: number | null
+    commissionPercentage?: number | null
+    commissionAmount?: number | null
     otherCost?: number | null
     additions?: number | null
+    finalCost?: number | null
+    amountPaid?: number | null
+    dueAmount?: number | null
+    type?: string
     date?: Date | string
   }
 
   export type TransactionUpdateManyMutationInput = {
     id?: StringFieldUpdateOperationsInput | string
+    totalWeight?: NullableFloatFieldUpdateOperationsInput | number | null
     totalAmount?: NullableFloatFieldUpdateOperationsInput | number | null
     subtotal?: NullableFloatFieldUpdateOperationsInput | number | null
-    discount?: NullableFloatFieldUpdateOperationsInput | number | null
-    weight?: NullableFloatFieldUpdateOperationsInput | number | null
+    totalDiscount?: NullableFloatFieldUpdateOperationsInput | number | null
     transportSource?: NullableStringFieldUpdateOperationsInput | string | null
     transportDestination?: NullableStringFieldUpdateOperationsInput | string | null
     transportCost?: NullableFloatFieldUpdateOperationsInput | number | null
     labourCost?: NullableFloatFieldUpdateOperationsInput | number | null
-    commission?: NullableFloatFieldUpdateOperationsInput | number | null
+    commissionPercentage?: NullableFloatFieldUpdateOperationsInput | number | null
+    commissionAmount?: NullableFloatFieldUpdateOperationsInput | number | null
     otherCost?: NullableFloatFieldUpdateOperationsInput | number | null
     additions?: NullableFloatFieldUpdateOperationsInput | number | null
+    finalCost?: NullableFloatFieldUpdateOperationsInput | number | null
+    amountPaid?: NullableFloatFieldUpdateOperationsInput | number | null
+    dueAmount?: NullableFloatFieldUpdateOperationsInput | number | null
+    type?: StringFieldUpdateOperationsInput | string
     date?: DateTimeFieldUpdateOperationsInput | Date | string
   }
 
   export type TransactionUncheckedUpdateManyInput = {
     id?: StringFieldUpdateOperationsInput | string
     customerId?: StringFieldUpdateOperationsInput | string
+    totalWeight?: NullableFloatFieldUpdateOperationsInput | number | null
     totalAmount?: NullableFloatFieldUpdateOperationsInput | number | null
     subtotal?: NullableFloatFieldUpdateOperationsInput | number | null
-    discount?: NullableFloatFieldUpdateOperationsInput | number | null
-    weight?: NullableFloatFieldUpdateOperationsInput | number | null
+    totalDiscount?: NullableFloatFieldUpdateOperationsInput | number | null
     transportSource?: NullableStringFieldUpdateOperationsInput | string | null
     transportDestination?: NullableStringFieldUpdateOperationsInput | string | null
     transportCost?: NullableFloatFieldUpdateOperationsInput | number | null
     labourCost?: NullableFloatFieldUpdateOperationsInput | number | null
-    commission?: NullableFloatFieldUpdateOperationsInput | number | null
+    commissionPercentage?: NullableFloatFieldUpdateOperationsInput | number | null
+    commissionAmount?: NullableFloatFieldUpdateOperationsInput | number | null
     otherCost?: NullableFloatFieldUpdateOperationsInput | number | null
     additions?: NullableFloatFieldUpdateOperationsInput | number | null
+    finalCost?: NullableFloatFieldUpdateOperationsInput | number | null
+    amountPaid?: NullableFloatFieldUpdateOperationsInput | number | null
+    dueAmount?: NullableFloatFieldUpdateOperationsInput | number | null
+    type?: StringFieldUpdateOperationsInput | string
     date?: DateTimeFieldUpdateOperationsInput | Date | string
   }
 
   export type TransactionItemCreateInput = {
     id?: string
     quantity?: number | null
+    weight?: number | null
     rate?: number | null
-    perProductDiscount?: number | null
+    discount?: number | null
     transaction: TransactionCreateNestedOneWithoutItemsInput
     product: ProductCreateNestedOneWithoutTransactionItemsInput
   }
@@ -7038,15 +7281,17 @@ export namespace Prisma {
     transactionId: string
     productId: string
     quantity?: number | null
+    weight?: number | null
     rate?: number | null
-    perProductDiscount?: number | null
+    discount?: number | null
   }
 
   export type TransactionItemUpdateInput = {
     id?: StringFieldUpdateOperationsInput | string
     quantity?: NullableFloatFieldUpdateOperationsInput | number | null
+    weight?: NullableFloatFieldUpdateOperationsInput | number | null
     rate?: NullableFloatFieldUpdateOperationsInput | number | null
-    perProductDiscount?: NullableFloatFieldUpdateOperationsInput | number | null
+    discount?: NullableFloatFieldUpdateOperationsInput | number | null
     transaction?: TransactionUpdateOneRequiredWithoutItemsNestedInput
     product?: ProductUpdateOneRequiredWithoutTransactionItemsNestedInput
   }
@@ -7056,8 +7301,9 @@ export namespace Prisma {
     transactionId?: StringFieldUpdateOperationsInput | string
     productId?: StringFieldUpdateOperationsInput | string
     quantity?: NullableFloatFieldUpdateOperationsInput | number | null
+    weight?: NullableFloatFieldUpdateOperationsInput | number | null
     rate?: NullableFloatFieldUpdateOperationsInput | number | null
-    perProductDiscount?: NullableFloatFieldUpdateOperationsInput | number | null
+    discount?: NullableFloatFieldUpdateOperationsInput | number | null
   }
 
   export type TransactionItemCreateManyInput = {
@@ -7065,15 +7311,17 @@ export namespace Prisma {
     transactionId: string
     productId: string
     quantity?: number | null
+    weight?: number | null
     rate?: number | null
-    perProductDiscount?: number | null
+    discount?: number | null
   }
 
   export type TransactionItemUpdateManyMutationInput = {
     id?: StringFieldUpdateOperationsInput | string
     quantity?: NullableFloatFieldUpdateOperationsInput | number | null
+    weight?: NullableFloatFieldUpdateOperationsInput | number | null
     rate?: NullableFloatFieldUpdateOperationsInput | number | null
-    perProductDiscount?: NullableFloatFieldUpdateOperationsInput | number | null
+    discount?: NullableFloatFieldUpdateOperationsInput | number | null
   }
 
   export type TransactionItemUncheckedUpdateManyInput = {
@@ -7081,8 +7329,9 @@ export namespace Prisma {
     transactionId?: StringFieldUpdateOperationsInput | string
     productId?: StringFieldUpdateOperationsInput | string
     quantity?: NullableFloatFieldUpdateOperationsInput | number | null
+    weight?: NullableFloatFieldUpdateOperationsInput | number | null
     rate?: NullableFloatFieldUpdateOperationsInput | number | null
-    perProductDiscount?: NullableFloatFieldUpdateOperationsInput | number | null
+    discount?: NullableFloatFieldUpdateOperationsInput | number | null
   }
 
   export type StringFilter<$PrismaModel = never> = {
@@ -7186,8 +7435,10 @@ export namespace Prisma {
     id?: SortOrder
     name?: SortOrder
     phone?: SortOrder
+    alternatePhone?: SortOrder
     aadhaar?: SortOrder
     address?: SortOrder
+    notes?: SortOrder
     balance?: SortOrder
     createdAt?: SortOrder
     updatedAt?: SortOrder
@@ -7201,8 +7452,10 @@ export namespace Prisma {
     id?: SortOrder
     name?: SortOrder
     phone?: SortOrder
+    alternatePhone?: SortOrder
     aadhaar?: SortOrder
     address?: SortOrder
+    notes?: SortOrder
     balance?: SortOrder
     createdAt?: SortOrder
     updatedAt?: SortOrder
@@ -7212,8 +7465,10 @@ export namespace Prisma {
     id?: SortOrder
     name?: SortOrder
     phone?: SortOrder
+    alternatePhone?: SortOrder
     aadhaar?: SortOrder
     address?: SortOrder
+    notes?: SortOrder
     balance?: SortOrder
     createdAt?: SortOrder
     updatedAt?: SortOrder
@@ -7296,12 +7551,14 @@ export namespace Prisma {
     sku?: SortOrder
     name?: SortOrder
     category?: SortOrder
-    price?: SortOrder
+    weightPerUnit?: SortOrder
+    pricePerUnit?: SortOrder
     createdAt?: SortOrder
   }
 
   export type ProductAvgOrderByAggregateInput = {
-    price?: SortOrder
+    weightPerUnit?: SortOrder
+    pricePerUnit?: SortOrder
   }
 
   export type ProductMaxOrderByAggregateInput = {
@@ -7309,7 +7566,8 @@ export namespace Prisma {
     sku?: SortOrder
     name?: SortOrder
     category?: SortOrder
-    price?: SortOrder
+    weightPerUnit?: SortOrder
+    pricePerUnit?: SortOrder
     createdAt?: SortOrder
   }
 
@@ -7318,12 +7576,14 @@ export namespace Prisma {
     sku?: SortOrder
     name?: SortOrder
     category?: SortOrder
-    price?: SortOrder
+    weightPerUnit?: SortOrder
+    pricePerUnit?: SortOrder
     createdAt?: SortOrder
   }
 
   export type ProductSumOrderByAggregateInput = {
-    price?: SortOrder
+    weightPerUnit?: SortOrder
+    pricePerUnit?: SortOrder
   }
 
   export type FloatNullableWithAggregatesFilter<$PrismaModel = never> = {
@@ -7350,76 +7610,99 @@ export namespace Prisma {
   export type TransactionCountOrderByAggregateInput = {
     id?: SortOrder
     customerId?: SortOrder
+    totalWeight?: SortOrder
     totalAmount?: SortOrder
     subtotal?: SortOrder
-    discount?: SortOrder
-    weight?: SortOrder
+    totalDiscount?: SortOrder
     transportSource?: SortOrder
     transportDestination?: SortOrder
     transportCost?: SortOrder
     labourCost?: SortOrder
-    commission?: SortOrder
+    commissionPercentage?: SortOrder
+    commissionAmount?: SortOrder
     otherCost?: SortOrder
     additions?: SortOrder
+    finalCost?: SortOrder
+    amountPaid?: SortOrder
+    dueAmount?: SortOrder
+    type?: SortOrder
     date?: SortOrder
   }
 
   export type TransactionAvgOrderByAggregateInput = {
+    totalWeight?: SortOrder
     totalAmount?: SortOrder
     subtotal?: SortOrder
-    discount?: SortOrder
-    weight?: SortOrder
+    totalDiscount?: SortOrder
     transportCost?: SortOrder
     labourCost?: SortOrder
-    commission?: SortOrder
+    commissionPercentage?: SortOrder
+    commissionAmount?: SortOrder
     otherCost?: SortOrder
     additions?: SortOrder
+    finalCost?: SortOrder
+    amountPaid?: SortOrder
+    dueAmount?: SortOrder
   }
 
   export type TransactionMaxOrderByAggregateInput = {
     id?: SortOrder
     customerId?: SortOrder
+    totalWeight?: SortOrder
     totalAmount?: SortOrder
     subtotal?: SortOrder
-    discount?: SortOrder
-    weight?: SortOrder
+    totalDiscount?: SortOrder
     transportSource?: SortOrder
     transportDestination?: SortOrder
     transportCost?: SortOrder
     labourCost?: SortOrder
-    commission?: SortOrder
+    commissionPercentage?: SortOrder
+    commissionAmount?: SortOrder
     otherCost?: SortOrder
     additions?: SortOrder
+    finalCost?: SortOrder
+    amountPaid?: SortOrder
+    dueAmount?: SortOrder
+    type?: SortOrder
     date?: SortOrder
   }
 
   export type TransactionMinOrderByAggregateInput = {
     id?: SortOrder
     customerId?: SortOrder
+    totalWeight?: SortOrder
     totalAmount?: SortOrder
     subtotal?: SortOrder
-    discount?: SortOrder
-    weight?: SortOrder
+    totalDiscount?: SortOrder
     transportSource?: SortOrder
     transportDestination?: SortOrder
     transportCost?: SortOrder
     labourCost?: SortOrder
-    commission?: SortOrder
+    commissionPercentage?: SortOrder
+    commissionAmount?: SortOrder
     otherCost?: SortOrder
     additions?: SortOrder
+    finalCost?: SortOrder
+    amountPaid?: SortOrder
+    dueAmount?: SortOrder
+    type?: SortOrder
     date?: SortOrder
   }
 
   export type TransactionSumOrderByAggregateInput = {
+    totalWeight?: SortOrder
     totalAmount?: SortOrder
     subtotal?: SortOrder
-    discount?: SortOrder
-    weight?: SortOrder
+    totalDiscount?: SortOrder
     transportCost?: SortOrder
     labourCost?: SortOrder
-    commission?: SortOrder
+    commissionPercentage?: SortOrder
+    commissionAmount?: SortOrder
     otherCost?: SortOrder
     additions?: SortOrder
+    finalCost?: SortOrder
+    amountPaid?: SortOrder
+    dueAmount?: SortOrder
   }
 
   export type TransactionRelationFilter = {
@@ -7437,14 +7720,16 @@ export namespace Prisma {
     transactionId?: SortOrder
     productId?: SortOrder
     quantity?: SortOrder
+    weight?: SortOrder
     rate?: SortOrder
-    perProductDiscount?: SortOrder
+    discount?: SortOrder
   }
 
   export type TransactionItemAvgOrderByAggregateInput = {
     quantity?: SortOrder
+    weight?: SortOrder
     rate?: SortOrder
-    perProductDiscount?: SortOrder
+    discount?: SortOrder
   }
 
   export type TransactionItemMaxOrderByAggregateInput = {
@@ -7452,8 +7737,9 @@ export namespace Prisma {
     transactionId?: SortOrder
     productId?: SortOrder
     quantity?: SortOrder
+    weight?: SortOrder
     rate?: SortOrder
-    perProductDiscount?: SortOrder
+    discount?: SortOrder
   }
 
   export type TransactionItemMinOrderByAggregateInput = {
@@ -7461,14 +7747,16 @@ export namespace Prisma {
     transactionId?: SortOrder
     productId?: SortOrder
     quantity?: SortOrder
+    weight?: SortOrder
     rate?: SortOrder
-    perProductDiscount?: SortOrder
+    discount?: SortOrder
   }
 
   export type TransactionItemSumOrderByAggregateInput = {
     quantity?: SortOrder
+    weight?: SortOrder
     rate?: SortOrder
-    perProductDiscount?: SortOrder
+    discount?: SortOrder
   }
 
   export type StringFieldUpdateOperationsInput = {
@@ -7832,34 +8120,44 @@ export namespace Prisma {
 
   export type TransactionCreateWithoutCustomerInput = {
     id?: string
+    totalWeight?: number | null
     totalAmount?: number | null
     subtotal?: number | null
-    discount?: number | null
-    weight?: number | null
+    totalDiscount?: number | null
     transportSource?: string | null
     transportDestination?: string | null
     transportCost?: number | null
     labourCost?: number | null
-    commission?: number | null
+    commissionPercentage?: number | null
+    commissionAmount?: number | null
     otherCost?: number | null
     additions?: number | null
+    finalCost?: number | null
+    amountPaid?: number | null
+    dueAmount?: number | null
+    type?: string
     date?: Date | string
     items?: TransactionItemCreateNestedManyWithoutTransactionInput
   }
 
   export type TransactionUncheckedCreateWithoutCustomerInput = {
     id?: string
+    totalWeight?: number | null
     totalAmount?: number | null
     subtotal?: number | null
-    discount?: number | null
-    weight?: number | null
+    totalDiscount?: number | null
     transportSource?: string | null
     transportDestination?: string | null
     transportCost?: number | null
     labourCost?: number | null
-    commission?: number | null
+    commissionPercentage?: number | null
+    commissionAmount?: number | null
     otherCost?: number | null
     additions?: number | null
+    finalCost?: number | null
+    amountPaid?: number | null
+    dueAmount?: number | null
+    type?: string
     date?: Date | string
     items?: TransactionItemUncheckedCreateNestedManyWithoutTransactionInput
   }
@@ -7895,25 +8193,31 @@ export namespace Prisma {
     NOT?: TransactionScalarWhereInput | TransactionScalarWhereInput[]
     id?: StringFilter<"Transaction"> | string
     customerId?: StringFilter<"Transaction"> | string
+    totalWeight?: FloatNullableFilter<"Transaction"> | number | null
     totalAmount?: FloatNullableFilter<"Transaction"> | number | null
     subtotal?: FloatNullableFilter<"Transaction"> | number | null
-    discount?: FloatNullableFilter<"Transaction"> | number | null
-    weight?: FloatNullableFilter<"Transaction"> | number | null
+    totalDiscount?: FloatNullableFilter<"Transaction"> | number | null
     transportSource?: StringNullableFilter<"Transaction"> | string | null
     transportDestination?: StringNullableFilter<"Transaction"> | string | null
     transportCost?: FloatNullableFilter<"Transaction"> | number | null
     labourCost?: FloatNullableFilter<"Transaction"> | number | null
-    commission?: FloatNullableFilter<"Transaction"> | number | null
+    commissionPercentage?: FloatNullableFilter<"Transaction"> | number | null
+    commissionAmount?: FloatNullableFilter<"Transaction"> | number | null
     otherCost?: FloatNullableFilter<"Transaction"> | number | null
     additions?: FloatNullableFilter<"Transaction"> | number | null
+    finalCost?: FloatNullableFilter<"Transaction"> | number | null
+    amountPaid?: FloatNullableFilter<"Transaction"> | number | null
+    dueAmount?: FloatNullableFilter<"Transaction"> | number | null
+    type?: StringFilter<"Transaction"> | string
     date?: DateTimeFilter<"Transaction"> | Date | string
   }
 
   export type TransactionItemCreateWithoutProductInput = {
     id?: string
     quantity?: number | null
+    weight?: number | null
     rate?: number | null
-    perProductDiscount?: number | null
+    discount?: number | null
     transaction: TransactionCreateNestedOneWithoutItemsInput
   }
 
@@ -7921,8 +8225,9 @@ export namespace Prisma {
     id?: string
     transactionId: string
     quantity?: number | null
+    weight?: number | null
     rate?: number | null
-    perProductDiscount?: number | null
+    discount?: number | null
   }
 
   export type TransactionItemCreateOrConnectWithoutProductInput = {
@@ -7958,16 +8263,19 @@ export namespace Prisma {
     transactionId?: StringFilter<"TransactionItem"> | string
     productId?: StringFilter<"TransactionItem"> | string
     quantity?: FloatNullableFilter<"TransactionItem"> | number | null
+    weight?: FloatNullableFilter<"TransactionItem"> | number | null
     rate?: FloatNullableFilter<"TransactionItem"> | number | null
-    perProductDiscount?: FloatNullableFilter<"TransactionItem"> | number | null
+    discount?: FloatNullableFilter<"TransactionItem"> | number | null
   }
 
   export type CustomerCreateWithoutTransactionsInput = {
     id?: string
     name: string
     phone: string
+    alternatePhone?: string | null
     aadhaar?: string | null
     address?: string | null
+    notes?: string | null
     balance?: number
     createdAt?: Date | string
     updatedAt?: Date | string
@@ -7977,8 +8285,10 @@ export namespace Prisma {
     id?: string
     name: string
     phone: string
+    alternatePhone?: string | null
     aadhaar?: string | null
     address?: string | null
+    notes?: string | null
     balance?: number
     createdAt?: Date | string
     updatedAt?: Date | string
@@ -7992,8 +8302,9 @@ export namespace Prisma {
   export type TransactionItemCreateWithoutTransactionInput = {
     id?: string
     quantity?: number | null
+    weight?: number | null
     rate?: number | null
-    perProductDiscount?: number | null
+    discount?: number | null
     product: ProductCreateNestedOneWithoutTransactionItemsInput
   }
 
@@ -8001,8 +8312,9 @@ export namespace Prisma {
     id?: string
     productId: string
     quantity?: number | null
+    weight?: number | null
     rate?: number | null
-    perProductDiscount?: number | null
+    discount?: number | null
   }
 
   export type TransactionItemCreateOrConnectWithoutTransactionInput = {
@@ -8029,8 +8341,10 @@ export namespace Prisma {
     id?: StringFieldUpdateOperationsInput | string
     name?: StringFieldUpdateOperationsInput | string
     phone?: StringFieldUpdateOperationsInput | string
+    alternatePhone?: NullableStringFieldUpdateOperationsInput | string | null
     aadhaar?: NullableStringFieldUpdateOperationsInput | string | null
     address?: NullableStringFieldUpdateOperationsInput | string | null
+    notes?: NullableStringFieldUpdateOperationsInput | string | null
     balance?: FloatFieldUpdateOperationsInput | number
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
@@ -8040,8 +8354,10 @@ export namespace Prisma {
     id?: StringFieldUpdateOperationsInput | string
     name?: StringFieldUpdateOperationsInput | string
     phone?: StringFieldUpdateOperationsInput | string
+    alternatePhone?: NullableStringFieldUpdateOperationsInput | string | null
     aadhaar?: NullableStringFieldUpdateOperationsInput | string | null
     address?: NullableStringFieldUpdateOperationsInput | string | null
+    notes?: NullableStringFieldUpdateOperationsInput | string | null
     balance?: FloatFieldUpdateOperationsInput | number
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
@@ -8065,17 +8381,22 @@ export namespace Prisma {
 
   export type TransactionCreateWithoutItemsInput = {
     id?: string
+    totalWeight?: number | null
     totalAmount?: number | null
     subtotal?: number | null
-    discount?: number | null
-    weight?: number | null
+    totalDiscount?: number | null
     transportSource?: string | null
     transportDestination?: string | null
     transportCost?: number | null
     labourCost?: number | null
-    commission?: number | null
+    commissionPercentage?: number | null
+    commissionAmount?: number | null
     otherCost?: number | null
     additions?: number | null
+    finalCost?: number | null
+    amountPaid?: number | null
+    dueAmount?: number | null
+    type?: string
     date?: Date | string
     customer: CustomerCreateNestedOneWithoutTransactionsInput
   }
@@ -8083,17 +8404,22 @@ export namespace Prisma {
   export type TransactionUncheckedCreateWithoutItemsInput = {
     id?: string
     customerId: string
+    totalWeight?: number | null
     totalAmount?: number | null
     subtotal?: number | null
-    discount?: number | null
-    weight?: number | null
+    totalDiscount?: number | null
     transportSource?: string | null
     transportDestination?: string | null
     transportCost?: number | null
     labourCost?: number | null
-    commission?: number | null
+    commissionPercentage?: number | null
+    commissionAmount?: number | null
     otherCost?: number | null
     additions?: number | null
+    finalCost?: number | null
+    amountPaid?: number | null
+    dueAmount?: number | null
+    type?: string
     date?: Date | string
   }
 
@@ -8107,7 +8433,8 @@ export namespace Prisma {
     sku: string
     name: string
     category?: string | null
-    price?: number | null
+    weightPerUnit?: number | null
+    pricePerUnit?: number | null
     createdAt?: Date | string
   }
 
@@ -8116,7 +8443,8 @@ export namespace Prisma {
     sku: string
     name: string
     category?: string | null
-    price?: number | null
+    weightPerUnit?: number | null
+    pricePerUnit?: number | null
     createdAt?: Date | string
   }
 
@@ -8138,17 +8466,22 @@ export namespace Prisma {
 
   export type TransactionUpdateWithoutItemsInput = {
     id?: StringFieldUpdateOperationsInput | string
+    totalWeight?: NullableFloatFieldUpdateOperationsInput | number | null
     totalAmount?: NullableFloatFieldUpdateOperationsInput | number | null
     subtotal?: NullableFloatFieldUpdateOperationsInput | number | null
-    discount?: NullableFloatFieldUpdateOperationsInput | number | null
-    weight?: NullableFloatFieldUpdateOperationsInput | number | null
+    totalDiscount?: NullableFloatFieldUpdateOperationsInput | number | null
     transportSource?: NullableStringFieldUpdateOperationsInput | string | null
     transportDestination?: NullableStringFieldUpdateOperationsInput | string | null
     transportCost?: NullableFloatFieldUpdateOperationsInput | number | null
     labourCost?: NullableFloatFieldUpdateOperationsInput | number | null
-    commission?: NullableFloatFieldUpdateOperationsInput | number | null
+    commissionPercentage?: NullableFloatFieldUpdateOperationsInput | number | null
+    commissionAmount?: NullableFloatFieldUpdateOperationsInput | number | null
     otherCost?: NullableFloatFieldUpdateOperationsInput | number | null
     additions?: NullableFloatFieldUpdateOperationsInput | number | null
+    finalCost?: NullableFloatFieldUpdateOperationsInput | number | null
+    amountPaid?: NullableFloatFieldUpdateOperationsInput | number | null
+    dueAmount?: NullableFloatFieldUpdateOperationsInput | number | null
+    type?: StringFieldUpdateOperationsInput | string
     date?: DateTimeFieldUpdateOperationsInput | Date | string
     customer?: CustomerUpdateOneRequiredWithoutTransactionsNestedInput
   }
@@ -8156,17 +8489,22 @@ export namespace Prisma {
   export type TransactionUncheckedUpdateWithoutItemsInput = {
     id?: StringFieldUpdateOperationsInput | string
     customerId?: StringFieldUpdateOperationsInput | string
+    totalWeight?: NullableFloatFieldUpdateOperationsInput | number | null
     totalAmount?: NullableFloatFieldUpdateOperationsInput | number | null
     subtotal?: NullableFloatFieldUpdateOperationsInput | number | null
-    discount?: NullableFloatFieldUpdateOperationsInput | number | null
-    weight?: NullableFloatFieldUpdateOperationsInput | number | null
+    totalDiscount?: NullableFloatFieldUpdateOperationsInput | number | null
     transportSource?: NullableStringFieldUpdateOperationsInput | string | null
     transportDestination?: NullableStringFieldUpdateOperationsInput | string | null
     transportCost?: NullableFloatFieldUpdateOperationsInput | number | null
     labourCost?: NullableFloatFieldUpdateOperationsInput | number | null
-    commission?: NullableFloatFieldUpdateOperationsInput | number | null
+    commissionPercentage?: NullableFloatFieldUpdateOperationsInput | number | null
+    commissionAmount?: NullableFloatFieldUpdateOperationsInput | number | null
     otherCost?: NullableFloatFieldUpdateOperationsInput | number | null
     additions?: NullableFloatFieldUpdateOperationsInput | number | null
+    finalCost?: NullableFloatFieldUpdateOperationsInput | number | null
+    amountPaid?: NullableFloatFieldUpdateOperationsInput | number | null
+    dueAmount?: NullableFloatFieldUpdateOperationsInput | number | null
+    type?: StringFieldUpdateOperationsInput | string
     date?: DateTimeFieldUpdateOperationsInput | Date | string
   }
 
@@ -8186,7 +8524,8 @@ export namespace Prisma {
     sku?: StringFieldUpdateOperationsInput | string
     name?: StringFieldUpdateOperationsInput | string
     category?: NullableStringFieldUpdateOperationsInput | string | null
-    price?: NullableFloatFieldUpdateOperationsInput | number | null
+    weightPerUnit?: NullableFloatFieldUpdateOperationsInput | number | null
+    pricePerUnit?: NullableFloatFieldUpdateOperationsInput | number | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
 
@@ -8195,73 +8534,94 @@ export namespace Prisma {
     sku?: StringFieldUpdateOperationsInput | string
     name?: StringFieldUpdateOperationsInput | string
     category?: NullableStringFieldUpdateOperationsInput | string | null
-    price?: NullableFloatFieldUpdateOperationsInput | number | null
+    weightPerUnit?: NullableFloatFieldUpdateOperationsInput | number | null
+    pricePerUnit?: NullableFloatFieldUpdateOperationsInput | number | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
 
   export type TransactionCreateManyCustomerInput = {
     id?: string
+    totalWeight?: number | null
     totalAmount?: number | null
     subtotal?: number | null
-    discount?: number | null
-    weight?: number | null
+    totalDiscount?: number | null
     transportSource?: string | null
     transportDestination?: string | null
     transportCost?: number | null
     labourCost?: number | null
-    commission?: number | null
+    commissionPercentage?: number | null
+    commissionAmount?: number | null
     otherCost?: number | null
     additions?: number | null
+    finalCost?: number | null
+    amountPaid?: number | null
+    dueAmount?: number | null
+    type?: string
     date?: Date | string
   }
 
   export type TransactionUpdateWithoutCustomerInput = {
     id?: StringFieldUpdateOperationsInput | string
+    totalWeight?: NullableFloatFieldUpdateOperationsInput | number | null
     totalAmount?: NullableFloatFieldUpdateOperationsInput | number | null
     subtotal?: NullableFloatFieldUpdateOperationsInput | number | null
-    discount?: NullableFloatFieldUpdateOperationsInput | number | null
-    weight?: NullableFloatFieldUpdateOperationsInput | number | null
+    totalDiscount?: NullableFloatFieldUpdateOperationsInput | number | null
     transportSource?: NullableStringFieldUpdateOperationsInput | string | null
     transportDestination?: NullableStringFieldUpdateOperationsInput | string | null
     transportCost?: NullableFloatFieldUpdateOperationsInput | number | null
     labourCost?: NullableFloatFieldUpdateOperationsInput | number | null
-    commission?: NullableFloatFieldUpdateOperationsInput | number | null
+    commissionPercentage?: NullableFloatFieldUpdateOperationsInput | number | null
+    commissionAmount?: NullableFloatFieldUpdateOperationsInput | number | null
     otherCost?: NullableFloatFieldUpdateOperationsInput | number | null
     additions?: NullableFloatFieldUpdateOperationsInput | number | null
+    finalCost?: NullableFloatFieldUpdateOperationsInput | number | null
+    amountPaid?: NullableFloatFieldUpdateOperationsInput | number | null
+    dueAmount?: NullableFloatFieldUpdateOperationsInput | number | null
+    type?: StringFieldUpdateOperationsInput | string
     date?: DateTimeFieldUpdateOperationsInput | Date | string
     items?: TransactionItemUpdateManyWithoutTransactionNestedInput
   }
 
   export type TransactionUncheckedUpdateWithoutCustomerInput = {
     id?: StringFieldUpdateOperationsInput | string
+    totalWeight?: NullableFloatFieldUpdateOperationsInput | number | null
     totalAmount?: NullableFloatFieldUpdateOperationsInput | number | null
     subtotal?: NullableFloatFieldUpdateOperationsInput | number | null
-    discount?: NullableFloatFieldUpdateOperationsInput | number | null
-    weight?: NullableFloatFieldUpdateOperationsInput | number | null
+    totalDiscount?: NullableFloatFieldUpdateOperationsInput | number | null
     transportSource?: NullableStringFieldUpdateOperationsInput | string | null
     transportDestination?: NullableStringFieldUpdateOperationsInput | string | null
     transportCost?: NullableFloatFieldUpdateOperationsInput | number | null
     labourCost?: NullableFloatFieldUpdateOperationsInput | number | null
-    commission?: NullableFloatFieldUpdateOperationsInput | number | null
+    commissionPercentage?: NullableFloatFieldUpdateOperationsInput | number | null
+    commissionAmount?: NullableFloatFieldUpdateOperationsInput | number | null
     otherCost?: NullableFloatFieldUpdateOperationsInput | number | null
     additions?: NullableFloatFieldUpdateOperationsInput | number | null
+    finalCost?: NullableFloatFieldUpdateOperationsInput | number | null
+    amountPaid?: NullableFloatFieldUpdateOperationsInput | number | null
+    dueAmount?: NullableFloatFieldUpdateOperationsInput | number | null
+    type?: StringFieldUpdateOperationsInput | string
     date?: DateTimeFieldUpdateOperationsInput | Date | string
     items?: TransactionItemUncheckedUpdateManyWithoutTransactionNestedInput
   }
 
   export type TransactionUncheckedUpdateManyWithoutCustomerInput = {
     id?: StringFieldUpdateOperationsInput | string
+    totalWeight?: NullableFloatFieldUpdateOperationsInput | number | null
     totalAmount?: NullableFloatFieldUpdateOperationsInput | number | null
     subtotal?: NullableFloatFieldUpdateOperationsInput | number | null
-    discount?: NullableFloatFieldUpdateOperationsInput | number | null
-    weight?: NullableFloatFieldUpdateOperationsInput | number | null
+    totalDiscount?: NullableFloatFieldUpdateOperationsInput | number | null
     transportSource?: NullableStringFieldUpdateOperationsInput | string | null
     transportDestination?: NullableStringFieldUpdateOperationsInput | string | null
     transportCost?: NullableFloatFieldUpdateOperationsInput | number | null
     labourCost?: NullableFloatFieldUpdateOperationsInput | number | null
-    commission?: NullableFloatFieldUpdateOperationsInput | number | null
+    commissionPercentage?: NullableFloatFieldUpdateOperationsInput | number | null
+    commissionAmount?: NullableFloatFieldUpdateOperationsInput | number | null
     otherCost?: NullableFloatFieldUpdateOperationsInput | number | null
     additions?: NullableFloatFieldUpdateOperationsInput | number | null
+    finalCost?: NullableFloatFieldUpdateOperationsInput | number | null
+    amountPaid?: NullableFloatFieldUpdateOperationsInput | number | null
+    dueAmount?: NullableFloatFieldUpdateOperationsInput | number | null
+    type?: StringFieldUpdateOperationsInput | string
     date?: DateTimeFieldUpdateOperationsInput | Date | string
   }
 
@@ -8269,15 +8629,17 @@ export namespace Prisma {
     id?: string
     transactionId: string
     quantity?: number | null
+    weight?: number | null
     rate?: number | null
-    perProductDiscount?: number | null
+    discount?: number | null
   }
 
   export type TransactionItemUpdateWithoutProductInput = {
     id?: StringFieldUpdateOperationsInput | string
     quantity?: NullableFloatFieldUpdateOperationsInput | number | null
+    weight?: NullableFloatFieldUpdateOperationsInput | number | null
     rate?: NullableFloatFieldUpdateOperationsInput | number | null
-    perProductDiscount?: NullableFloatFieldUpdateOperationsInput | number | null
+    discount?: NullableFloatFieldUpdateOperationsInput | number | null
     transaction?: TransactionUpdateOneRequiredWithoutItemsNestedInput
   }
 
@@ -8285,31 +8647,35 @@ export namespace Prisma {
     id?: StringFieldUpdateOperationsInput | string
     transactionId?: StringFieldUpdateOperationsInput | string
     quantity?: NullableFloatFieldUpdateOperationsInput | number | null
+    weight?: NullableFloatFieldUpdateOperationsInput | number | null
     rate?: NullableFloatFieldUpdateOperationsInput | number | null
-    perProductDiscount?: NullableFloatFieldUpdateOperationsInput | number | null
+    discount?: NullableFloatFieldUpdateOperationsInput | number | null
   }
 
   export type TransactionItemUncheckedUpdateManyWithoutProductInput = {
     id?: StringFieldUpdateOperationsInput | string
     transactionId?: StringFieldUpdateOperationsInput | string
     quantity?: NullableFloatFieldUpdateOperationsInput | number | null
+    weight?: NullableFloatFieldUpdateOperationsInput | number | null
     rate?: NullableFloatFieldUpdateOperationsInput | number | null
-    perProductDiscount?: NullableFloatFieldUpdateOperationsInput | number | null
+    discount?: NullableFloatFieldUpdateOperationsInput | number | null
   }
 
   export type TransactionItemCreateManyTransactionInput = {
     id?: string
     productId: string
     quantity?: number | null
+    weight?: number | null
     rate?: number | null
-    perProductDiscount?: number | null
+    discount?: number | null
   }
 
   export type TransactionItemUpdateWithoutTransactionInput = {
     id?: StringFieldUpdateOperationsInput | string
     quantity?: NullableFloatFieldUpdateOperationsInput | number | null
+    weight?: NullableFloatFieldUpdateOperationsInput | number | null
     rate?: NullableFloatFieldUpdateOperationsInput | number | null
-    perProductDiscount?: NullableFloatFieldUpdateOperationsInput | number | null
+    discount?: NullableFloatFieldUpdateOperationsInput | number | null
     product?: ProductUpdateOneRequiredWithoutTransactionItemsNestedInput
   }
 
@@ -8317,16 +8683,18 @@ export namespace Prisma {
     id?: StringFieldUpdateOperationsInput | string
     productId?: StringFieldUpdateOperationsInput | string
     quantity?: NullableFloatFieldUpdateOperationsInput | number | null
+    weight?: NullableFloatFieldUpdateOperationsInput | number | null
     rate?: NullableFloatFieldUpdateOperationsInput | number | null
-    perProductDiscount?: NullableFloatFieldUpdateOperationsInput | number | null
+    discount?: NullableFloatFieldUpdateOperationsInput | number | null
   }
 
   export type TransactionItemUncheckedUpdateManyWithoutTransactionInput = {
     id?: StringFieldUpdateOperationsInput | string
     productId?: StringFieldUpdateOperationsInput | string
     quantity?: NullableFloatFieldUpdateOperationsInput | number | null
+    weight?: NullableFloatFieldUpdateOperationsInput | number | null
     rate?: NullableFloatFieldUpdateOperationsInput | number | null
-    perProductDiscount?: NullableFloatFieldUpdateOperationsInput | number | null
+    discount?: NullableFloatFieldUpdateOperationsInput | number | null
   }
 
 

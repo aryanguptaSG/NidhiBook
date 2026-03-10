@@ -14,15 +14,17 @@ model Setting {
 }
 
 model Customer {
-  id           String        @id @default(uuid())
-  name         String
-  phone        String
-  aadhaar      String?
-  address      String?
-  balance      Float         @default(0)
-  createdAt    DateTime      @default(now())
-  updatedAt    DateTime      @updatedAt
-  transactions Transaction[]
+  id             String        @id @default(uuid())
+  name           String
+  phone          String
+  alternatePhone String?
+  aadhaar        String?
+  address        String?
+  notes          String?
+  balance        Float         @default(0) // Used for total debt tracking
+  createdAt      DateTime      @default(now())
+  updatedAt      DateTime      @updatedAt
+  transactions   Transaction[]
 }
 
 model Product {
@@ -30,7 +32,8 @@ model Product {
   sku              String            @unique
   name             String
   category         String?
-  price            Float?
+  weightPerUnit    Float?
+  pricePerUnit     Float?
   createdAt        DateTime          @default(now())
   transactionItems TransactionItem[]
 }
@@ -39,28 +42,34 @@ model Transaction {
   id                   String            @id @default(uuid())
   customer             Customer          @relation(fields: [customerId], references: [id])
   customerId           String
+  totalWeight          Float?
   totalAmount          Float?
   subtotal             Float?
-  discount             Float?
-  weight               Float?
+  totalDiscount        Float?
   transportSource      String?
   transportDestination String?
   transportCost        Float?
   labourCost           Float?
-  commission           Float?
+  commissionPercentage Float?
+  commissionAmount     Float?
   otherCost            Float?
   additions            Float?
+  finalCost            Float?
+  amountPaid           Float?
+  dueAmount            Float?
+  type                 String            @default("SALE") // SALE or SETTLEMENT
   date                 DateTime          @default(now())
   items                TransactionItem[]
 }
 
 model TransactionItem {
-  id                 String      @id @default(uuid())
-  transaction        Transaction @relation(fields: [transactionId], references: [id])
-  transactionId      String
-  product            Product     @relation(fields: [productId], references: [id])
-  productId          String
-  quantity           Float?
-  rate               Float?
-  perProductDiscount Float?
+  id            String      @id @default(uuid())
+  transaction   Transaction @relation(fields: [transactionId], references: [id])
+  transactionId String
+  product       Product     @relation(fields: [productId], references: [id])
+  productId     String
+  quantity      Float?
+  weight        Float?
+  rate          Float?
+  discount      Float?
 }

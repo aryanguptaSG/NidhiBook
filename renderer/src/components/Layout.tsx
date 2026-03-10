@@ -12,6 +12,16 @@ export function Layout() {
     const [currentTab, setCurrentTab] = useState('dashboard');
     const { businessData, logout } = useAuth();
 
+    React.useEffect(() => {
+        const handleNavigate = (e: any) => {
+            if (e.detail && typeof e.detail === 'string') {
+                setCurrentTab(e.detail);
+            }
+        };
+        window.addEventListener('app-navigate', handleNavigate);
+        return () => window.removeEventListener('app-navigate', handleNavigate);
+    }, []);
+
     const renderContent = () => {
         switch (currentTab) {
             case 'dashboard': return <Dashboard key="dashboard" />;

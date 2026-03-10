@@ -128,8 +128,10 @@ exports.Prisma.CustomerScalarFieldEnum = {
   id: 'id',
   name: 'name',
   phone: 'phone',
+  alternatePhone: 'alternatePhone',
   aadhaar: 'aadhaar',
   address: 'address',
+  notes: 'notes',
   balance: 'balance',
   createdAt: 'createdAt',
   updatedAt: 'updatedAt'
@@ -140,24 +142,30 @@ exports.Prisma.ProductScalarFieldEnum = {
   sku: 'sku',
   name: 'name',
   category: 'category',
-  price: 'price',
+  weightPerUnit: 'weightPerUnit',
+  pricePerUnit: 'pricePerUnit',
   createdAt: 'createdAt'
 };
 
 exports.Prisma.TransactionScalarFieldEnum = {
   id: 'id',
   customerId: 'customerId',
+  totalWeight: 'totalWeight',
   totalAmount: 'totalAmount',
   subtotal: 'subtotal',
-  discount: 'discount',
-  weight: 'weight',
+  totalDiscount: 'totalDiscount',
   transportSource: 'transportSource',
   transportDestination: 'transportDestination',
   transportCost: 'transportCost',
   labourCost: 'labourCost',
-  commission: 'commission',
+  commissionPercentage: 'commissionPercentage',
+  commissionAmount: 'commissionAmount',
   otherCost: 'otherCost',
   additions: 'additions',
+  finalCost: 'finalCost',
+  amountPaid: 'amountPaid',
+  dueAmount: 'dueAmount',
+  type: 'type',
   date: 'date'
 };
 
@@ -166,8 +174,9 @@ exports.Prisma.TransactionItemScalarFieldEnum = {
   transactionId: 'transactionId',
   productId: 'productId',
   quantity: 'quantity',
+  weight: 'weight',
   rate: 'rate',
-  perProductDiscount: 'perProductDiscount'
+  discount: 'discount'
 };
 
 exports.Prisma.SortOrder = {

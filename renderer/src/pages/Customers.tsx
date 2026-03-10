@@ -3,18 +3,23 @@ import { Plus, Search, Users, Edit2, Trash2, Phone, CreditCard, MapPin } from 'l
 import { useAuth } from '../context/AuthContext';
 import { motion, AnimatePresence } from 'framer-motion';
 import { Modal } from '../components/Modal';
+import FullScreenModal from '../components/FullScreenModal';
+import { CustomerProfile } from './CustomerProfile';
 
 export function Customers() {
     const [searchTerm, setSearchTerm] = useState('');
     const { user, businessData } = useAuth();
     const [customers, setCustomers] = useState<any[]>([]);
     const [isModalOpen, setIsModalOpen] = useState(false);
+    const [selectedCustomerId, setSelectedCustomerId] = useState<string | null>(null);
     const [editingCustomer, setEditingCustomer] = useState<any | null>(null);
     const [formData, setFormData] = useState({
         name: '',
         phone: '',
+        alternatePhone: '',
         aadhaar: '',
         address: '',
+        notes: '',
         balance: 0
     });
 
@@ -42,15 +47,17 @@ export function Customers() {
         if (customer) {
             setEditingCustomer(customer);
             setFormData({
-                name: customer.name,
-                phone: customer.phone,
-                aadhaar: customer.aadhaar,
-                address: customer.address,
-                balance: customer.balance
+                name: customer.name || '',
+                phone: customer.phone || '',
+                alternatePhone: customer.alternatePhone || '',
+                aadhaar: customer.aadhaar || '',
+                address: customer.address || '',
+                notes: customer.notes || '',
+                balance: customer.balance || 0
             });
         } else {
             setEditingCustomer(null);
-            setFormData({ name: '', phone: '', aadhaar: '', address: '', balance: 0 });
+            setFormData({ name: '', phone: '', alternatePhone: '', aadhaar: '', address: '', notes: '', balance: 0 });
         }
         setIsModalOpen(true);
     };
@@ -102,6 +109,10 @@ export function Customers() {
         c.phone?.includes(searchTerm)
     );
 
+    if (selectedCustomerId) {
+        return <CustomerProfile customerId={selectedCustomerId} onBack={() => setSelectedCustomerId(null)} />;
+    }
+
     return (
         <div className="flex flex-col space-y-8 animate-fade-in pb-12">
             <div className="flex justify-between items-end">
@@ -140,6 +151,7 @@ export function Customers() {
                                 transition={{ delay: i * 0.05 }}
                                 whileHover={{ y: -5, borderColor: 'rgba(20, 184, 166, 0.3)' }}
                                 key={c.id}
+                                onClick={() => setSelectedCustomerId(c.id)}
                                 className="glass-panel rounded-2xl p-6 border border-white/5 transition-all cursor-pointer bg-white/5 group relative overflow-hidden"
                             >
                                 <div className="absolute top-0 right-0 w-20 h-20 bg-brand-500/5 blur-3xl rounded-full"></div>
@@ -193,67 +205,96 @@ export function Customers() {
                 </div>
             </div>
 
-            <Modal
+            <FullScreenModal
                 isOpen={isModalOpen}
                 onClose={() => setIsModalOpen(false)}
                 title={editingCustomer ? 'Edit Customer' : 'Add New Customer'}
             >
                 <form onSubmit={handleSave} className="space-y-6">
-                    <div className="space-y-4">
-                        <div className="relative group">
-                            <Users className="absolute left-4 top-1/2 -translate-y-1/2 text-slate-500 group-focus-within:text-brand-400 transition-colors" size={18} />
-                            <input
-                                required
-                                type="text"
-                                placeholder="Full Name"
-                                value={formData.name}
-                                onChange={e => setFormData({ ...formData, name: e.target.value })}
-                                className="w-full pl-12 pr-4 py-4 bg-dark-300/50 border border-white/10 rounded-2xl focus:outline-none focus:border-brand-500/50 transition-all font-bold text-sm text-white placeholder-slate-600"
-                            />
-                        </div>
-                        <div className="relative group">
-                            <Phone className="absolute left-4 top-1/2 -translate-y-1/2 text-slate-500 group-focus-within:text-brand-400 transition-colors" size={18} />
-                            <input
-                                required
-                                type="text"
-                                placeholder="Phone Number"
-                                value={formData.phone}
-                                onChange={e => setFormData({ ...formData, phone: e.target.value })}
-                                className="w-full pl-12 pr-4 py-4 bg-dark-300/50 border border-white/10 rounded-2xl focus:outline-none focus:border-brand-500/50 transition-all font-bold text-sm text-white placeholder-slate-600"
-                            />
-                        </div>
-                        <div className="relative group">
-                            <CreditCard className="absolute left-4 top-1/2 -translate-y-1/2 text-slate-500 group-focus-within:text-brand-400 transition-colors" size={18} />
-                            <input
-                                type="text"
-                                placeholder="Aadhaar Number (Optional)"
-                                value={formData.aadhaar}
-                                onChange={e => setFormData({ ...formData, aadhaar: e.target.value })}
-                                className="w-full pl-12 pr-4 py-4 bg-dark-300/50 border border-white/10 rounded-2xl focus:outline-none focus:border-brand-500/50 transition-all font-bold text-sm text-white placeholder-slate-600"
-                            />
-                        </div>
-                        <div className="relative group">
-                            <MapPin className="absolute left-4 top-4 text-slate-500 group-focus-within:text-brand-400 transition-colors" size={18} />
-                            <textarea
-                                placeholder="Address"
-                                value={formData.address}
-                                rows={3}
-                                onChange={e => setFormData({ ...formData, address: e.target.value })}
-                                className="w-full pl-12 pr-4 py-4 bg-dark-300/50 border border-white/10 rounded-2xl focus:outline-none focus:border-brand-500/50 transition-all font-bold text-sm text-white placeholder-slate-600 resize-none"
-                            />
-                        </div>
-                        {!editingCustomer && (
+                    <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+                        {/* Primary Info */}
+                        <div className="space-y-4">
+                            <h4 className="text-brand-400 font-bold text-xs uppercase tracking-widest mb-2 border-b border-white/10 pb-2">Primary Info</h4>
                             <div className="relative group">
-                                <IndianRupee className="absolute left-4 top-1/2 -translate-y-1/2 text-slate-500 group-focus-within:text-brand-400 transition-colors" size={18} />
+                                <Users className="absolute left-4 top-1/2 -translate-y-1/2 text-slate-500 group-focus-within:text-brand-400 transition-colors" size={18} />
                                 <input
-                                    type="number"
-                                    placeholder="Opening Balance"
-                                    value={formData.balance}
-                                    onChange={e => setFormData({ ...formData, balance: parseFloat(e.target.value) || 0 })}
+                                    required
+                                    type="text"
+                                    placeholder="Full Name"
+                                    value={formData.name}
+                                    onChange={e => setFormData({ ...formData, name: e.target.value })}
                                     className="w-full pl-12 pr-4 py-4 bg-dark-300/50 border border-white/10 rounded-2xl focus:outline-none focus:border-brand-500/50 transition-all font-bold text-sm text-white placeholder-slate-600"
                                 />
                             </div>
-                        )}
+                            <div className="relative group">
+                                <Phone className="absolute left-4 top-1/2 -translate-y-1/2 text-slate-500 group-focus-within:text-brand-400 transition-colors" size={18} />
+                                <input
+                                    required
+                                    type="text"
+                                    placeholder="Primary Phone Number"
+                                    value={formData.phone}
+                                    onChange={e => setFormData({ ...formData, phone: e.target.value })}
+                                    className="w-full pl-12 pr-4 py-4 bg-dark-300/50 border border-white/10 rounded-2xl focus:outline-none focus:border-brand-500/50 transition-all font-bold text-sm text-white placeholder-slate-600"
+                                />
+                            </div>
+                            <div className="relative group">
+                                <Phone className="absolute left-4 top-1/2 -translate-y-1/2 text-slate-500 group-focus-within:text-brand-400 transition-colors" size={18} />
+                                <input
+                                    type="text"
+                                    placeholder="Alternate Phone (Optional)"
+                                    value={formData.alternatePhone}
+                                    onChange={e => setFormData({ ...formData, alternatePhone: e.target.value })}
+                                    className="w-full pl-12 pr-4 py-4 bg-dark-300/50 border border-white/10 rounded-2xl focus:outline-none focus:border-brand-500/50 transition-all font-bold text-sm text-white placeholder-slate-600"
+                                />
+                            </div>
+                            <div className="relative group">
+                                <CreditCard className="absolute left-4 top-1/2 -translate-y-1/2 text-slate-500 group-focus-within:text-brand-400 transition-colors" size={18} />
+                                <input
+                                    type="text"
+                                    placeholder="Aadhaar Number (Optional)"
+                                    value={formData.aadhaar}
+                                    onChange={e => setFormData({ ...formData, aadhaar: e.target.value })}
+                                    className="w-full pl-12 pr-4 py-4 bg-dark-300/50 border border-white/10 rounded-2xl focus:outline-none focus:border-brand-500/50 transition-all font-bold text-sm text-white placeholder-slate-600"
+                                />
+                            </div>
+                        </div>
+
+                        {/* Additional Info */}
+                        <div className="space-y-4">
+                            <h4 className="text-brand-400 font-bold text-xs uppercase tracking-widest mb-2 border-b border-white/10 pb-2">Additional Info</h4>
+                            <div className="relative group">
+                                <MapPin className="absolute left-4 top-4 text-slate-500 group-focus-within:text-brand-400 transition-colors" size={18} />
+                                <textarea
+                                    placeholder="Full Address"
+                                    value={formData.address}
+                                    rows={3}
+                                    onChange={e => setFormData({ ...formData, address: e.target.value })}
+                                    className="w-full pl-12 pr-4 py-4 bg-dark-300/50 border border-white/10 rounded-2xl focus:outline-none focus:border-brand-500/50 transition-all font-bold text-sm text-white placeholder-slate-600 resize-none"
+                                />
+                            </div>
+                            <div className="relative group">
+                                <MapPin className="absolute left-4 top-4 text-slate-500 group-focus-within:text-brand-400 transition-colors" size={18} opacity={0} />
+                                <textarea
+                                    placeholder="Any other notes..."
+                                    value={formData.notes}
+                                    rows={3}
+                                    onChange={e => setFormData({ ...formData, notes: e.target.value })}
+                                    className="w-full pl-12 pr-4 py-4 bg-dark-300/50 border border-white/10 rounded-2xl focus:outline-none focus:border-brand-500/50 transition-all font-bold text-sm text-white placeholder-slate-600 resize-none"
+                                />
+                            </div>
+                            {!editingCustomer && (
+                                <div className="relative group">
+                                    <IndianRupee className="absolute left-4 top-1/2 -translate-y-1/2 text-slate-500 group-focus-within:text-brand-400 transition-colors" size={18} />
+                                    <input
+                                        type="number"
+                                        placeholder="Previous Due Amount (Opening Balance)"
+                                        value={formData.balance}
+                                        onChange={e => setFormData({ ...formData, balance: parseFloat(e.target.value) || 0 })}
+                                        className="w-full pl-12 pr-4 py-4 bg-dark-300/50 border border-white/10 rounded-2xl focus:outline-none focus:border-brand-500/50 transition-all font-bold text-sm text-white placeholder-slate-600"
+                                    />
+                                </div>
+                            )}
+                        </div>
                     </div>
 
                     <div className="flex space-x-4 pt-4">
@@ -266,13 +307,13 @@ export function Customers() {
                         </button>
                         <button
                             type="submit"
-                            className="flex-[2] bg-brand-500 text-dark-300 px-6 py-4 rounded-2xl font-black hover:bg-brand-400 transition-all shadow-xl uppercase text-xs tracking-widest"
+                            className="flex-[2] bg-brand-500 text-dark-300 px-6 py-4 rounded-2xl font-black hover:bg-brand-400 transition-all shadow-[0_0_30px_rgba(20,184,166,0.3)] uppercase text-[10px] tracking-widest"
                         >
-                            {editingCustomer ? 'Update Profile' : 'Confirm Registration'}
+                            {editingCustomer ? 'Save Changes' : 'Confirm Registration'}
                         </button>
                     </div>
                 </form>
-            </Modal>
+            </FullScreenModal>
         </div>
     );
 }

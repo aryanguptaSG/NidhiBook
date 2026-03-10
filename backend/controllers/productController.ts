@@ -22,15 +22,19 @@ export async function getProducts(req: Request, res: Response) {
 
 export async function createProduct(req: Request, res: Response) {
     try {
-        const { sku, name, category, price } = req.body;
+        const { sku, name, category, weightPerUnit, pricePerUnit } = req.body;
+
+        // Auto-generate SKU if not provided
+        const finalSku = sku || `${(name || 'PROD').toUpperCase().replace(/[^A-Z0-9]/g, '').slice(0, 6)}-${Date.now().toString(36).toUpperCase()}`;
 
         const prisma = getPrisma();
         const product = await prisma.product.create({
             data: {
-                sku,
+                sku: finalSku,
                 name,
-                category,
-                price: parseFloat(price.toString())
+                category: category || null,
+                weightPerUnit: weightPerUnit !== undefined ? parseFloat(weightPerUnit.toString()) : null,
+                pricePerUnit: pricePerUnit !== undefined ? parseFloat(pricePerUnit.toString()) : null
             }
         });
 
@@ -51,7 +55,7 @@ export async function createProduct(req: Request, res: Response) {
 export async function updateProduct(req: Request, res: Response) {
     try {
         const { id } = req.params;
-        const { sku, name, category, price } = req.body;
+        const { sku, name, category, weightPerUnit, pricePerUnit } = req.body;
 
         const prisma = getPrisma();
         const existing = await prisma.product.findUnique({ where: { id } });
@@ -61,7 +65,8 @@ export async function updateProduct(req: Request, res: Response) {
         if (sku !== undefined) data.sku = sku;
         if (name !== undefined) data.name = name;
         if (category !== undefined) data.category = category;
-        if (price !== undefined) data.price = parseFloat(price.toString());
+        if (weightPerUnit !== undefined) data.weightPerUnit = weightPerUnit !== null ? parseFloat(weightPerUnit.toString()) : null;
+        if (pricePerUnit !== undefined) data.pricePerUnit = pricePerUnit !== null ? parseFloat(pricePerUnit.toString()) : null;
 
         const updated = await prisma.product.update({
             where: { id },

@@ -5,6 +5,7 @@ dist-electron/
 .tsc-out/
 /release/
 /web-portal/dist/
+/web-portal/public/installers/
 
 # Environment Variables
 .env

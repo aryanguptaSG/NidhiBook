@@ -76,6 +76,10 @@ export async function initializeDatabase() {
 }
 
 async function seedDataIfEmpty(prisma: PrismaClientType) {
+    // Only seed in development
+    const isPackaged = app?.isPackaged || (typeof __dirname !== 'undefined' && __dirname.includes('app.asar'));
+    if (isPackaged) return;
+
     const customerCount = await prisma.customer.count();
     if (customerCount === 0) {
         console.log('[Database] Seeding initial data...');
@@ -85,7 +89,9 @@ async function seedDataIfEmpty(prisma: PrismaClientType) {
             data: {
                 name: 'Ramesh Sharma',
                 phone: '1234567890',
-                balance: 15000,
+                alternatePhone: '0987654321',
+                address: 'Delhi, India',
+                balance: 0,
             }
         });
 
@@ -93,37 +99,22 @@ async function seedDataIfEmpty(prisma: PrismaClientType) {
             data: {
                 name: 'Suresh Gupta',
                 phone: '9876543210',
-                balance: 5000,
+                balance: 0,
             }
         });
 
         // Create sample products
         const p1 = await prisma.product.create({
             data: {
-                sku: 'GOLD-01',
-                name: '24K Gold Chain',
-                category: 'Jewelry',
-                price: 60000,
+                sku: 'GOLD-100G',
+                name: '24K Gold Bar',
+                category: 'Bullion',
+                weightPerUnit: 100,
+                pricePerUnit: 700000,
             }
         });
 
-        // Create a sample transaction
-        await prisma.transaction.create({
-            data: {
-                customerId: c1.id,
-                totalAmount: 25000,
-                subtotal: 25000,
-                items: {
-                    create: [
-                        {
-                            productId: p1.id,
-                            quantity: 0.5,
-                            rate: 50000,
-                        }
-                    ]
-                }
-            }
-        });
+        // Removed generic transaction seed per request (only leaving pristine customers/products)
     }
 }
 

@@ -1,0 +1,21 @@
+now let's focus only on the renderer the desktop application UI and it's DB . 
+i am now explaining what i need exactly and you need ti revamp everything to match the requirement . 
+UI should give the complete native feel not a browser like feel , UI should be modern , clean , classy and very easy to use intuitive ( it will be used by not so much literate users ) , use the very easy and simple language . modals should cover whole screen not just a component . 
+update the DB seed as well accroding to the requirements ( and remove the seed part when it's build for production ) .
+1. customer will have - name , mob number , alternate mob num , adhar number , address , and other fileds as you think fit for the product requirements .
+2. products should have name , weight per unit , price per unit nothing else .
+3. transactions should have - 
+customer details , products ( quantity , rate ( default loaded but editable , weight ( default but editable ) , discounts ( default 0 but editable )) , total weight , transportation ( source , destination, cost of transport ) , labour cost , total discount on total cost , overall commission ( in % or raw amount give a dropdown to select ) , other cost , finally total cost -> allied all discounts -> final cost , then give a filed to enter what user is paying ( if paying less than final total then show as due or remaining and add it as debt for customer we will show it in other place. 
+
+
+now come to pages -
+1. In dashboard - 
+show total debt ( means sum total of remaining amounts of all the customer ) , 
+total sale ( sum total of final cost of all transactions and show in same card ( sum total of paid amount of all transactions ( ideally iot should be final cost of all transactions - total debt we just calculated ) ,  
+top 10 mac debt customer list oin descreaing order ( when clicked on list item open the profile of that customer ( we will se what will be in profile page ) , 
+top 10 valuable customers ( means top 10 purchesars ) 
+
+2. all customers page ( with full CRUD features ) 
+3. all products ( with full CRUD features )
+4. all transactions , with record new transaction CTA ( this CTA will be in dashboard as well ) .
+5. in customer profile show all the details of customer ( and total sale and debt of that customer )  as well as all transactions done by him .
